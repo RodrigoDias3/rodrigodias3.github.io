@@ -22,6 +22,7 @@ All text lives in `src/content`. No component needs editing.
 | `site.ts` | Name, links, hero, about, beyond, contact, photographs |
 | `projects.ts` | The case studies (the first six are the big ones on the home page) and the list of smaller projects |
 | `journey.ts` | Jobs, studies and dates on the timeline |
+| `records.ts` | The record shelf: songs, artists and their Spotify addresses |
 | `tools.ts` | Tools, and where each one was used |
 
 Photographs are in `public/img`, named `name-width.webp`. Colours, type sizes and spacing are variables at the top of `src/app/globals.css`.

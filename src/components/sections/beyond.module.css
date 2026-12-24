@@ -22,7 +22,6 @@
 .water, .swim, .huddle { height: 0; min-height: 100%; }
 .swim img { object-position: 40% 50%; }
 .water img { object-position: 12% 50%; }
-.music { margin-top: clamp(2.5rem, 4vw, 4rem); font-size: var(--h3); font-weight: 600; letter-spacing: -.02em; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .polo, .throw { animation: surface linear both; animation-timeline: view(); animation-range: entry 0% entry 95%; }

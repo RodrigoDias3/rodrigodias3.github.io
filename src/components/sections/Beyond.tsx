@@ -3,6 +3,7 @@ import { Photo } from "@/components/ui/Photo";
 import { WaveEdge } from "@/components/ui/WaveEdge";
 import { beyond } from "@/content/site";
 import { asset, largest, srcSet } from "@/lib/asset";
+import { Records } from "./Records";
 import s from "./beyond.module.css";
 
 const sizes = ["(max-width: 800px) 50vw, 28vw", "(max-width: 800px) 64vw, 38vw"];
@@ -37,7 +38,7 @@ export function Beyond() {
           <Photo id="duel" sizes="(max-width: 800px) 92vw, 32vw" className={s.duel} />
           <Photo id="huddle" sizes="(max-width: 800px) 92vw, 46vw" className={s.huddle} />
         </div>
-        <p className={`wrap ${s.music}`} data-rise="">{beyond.music}</p>
+        <Records text={beyond.music} />
       </div>
     </section>
   );
