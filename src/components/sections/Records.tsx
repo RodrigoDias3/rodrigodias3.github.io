@@ -15,23 +15,50 @@ const Cover = ({ of }: { of: RecordEntry }) => (
 export function Records({ text }: { text: string }) {
   const [on, setOn] = useState<number>();
   const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
+  /** What to tell people when the song has not started by itself. */
+  const [help, setHelp] = useState<"press" | "failed">();
+  const waiting = useRef<ReturnType<typeof setTimeout>>(undefined);
   const deck = useRef<HTMLDivElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const player = useRef<Promise<Player>>(undefined);
+  const wanted = useRef<string>(undefined);
   const record = on === undefined ? undefined : records[on];
 
-  useEffect(() => () => void player.current?.then((p) => p.destroy(), () => {}), []);
+  useEffect(() => () => {
+    clearTimeout(waiting.current);
+    void player.current?.then((p) => p.destroy(), () => {});
+  }, []);
+
+  const heard = (now: boolean) => {
+    setPlaying(now);
+    if (!now) return;
+    clearTimeout(waiting.current);
+    setHelp(undefined);
+  };
+
+  /** Safari keeps the song silent until the play button inside Spotify's own player is pressed. */
+  const start = (p: Player) => {
+    p.play();
+    clearTimeout(waiting.current);
+    waiting.current = setTimeout(() => setHelp("press"), 2500);
+  };
 
   const play = (uri: string) => {
-    setFailed(false);
+    clearTimeout(waiting.current);
+    setHelp(undefined);
     setPlaying(false);
-    if (player.current) {
-      void player.current.then((p) => { p.loadUri(uri); p.play(); }, () => {});
-      return;
+    wanted.current = uri;
+    const first = !player.current;
+    const next = (p: Player) => {
+      if (wanted.current !== uri) return;
+      if (!first) p.loadUri(uri);
+      start(p);
+    };
+    if (first) {
+      player.current = createPlayer(screen.current!, uri, heard);
+      player.current.catch(() => { player.current = undefined; setHelp("failed"); });
     }
-    player.current = createPlayer(screen.current!, uri, setPlaying);
-    player.current.catch(() => { player.current = undefined; setFailed(true); });
+    void player.current!.then(next, () => {});
   };
 
   const pick = (i: number, sleeve: HTMLElement) => {
@@ -84,7 +111,13 @@ export function Records({ text }: { text: string }) {
         </div>
         <div className={s.now} aria-live="polite">
           {!record && <p>Pick a record.</p>}
-          {record && failed && <p>Spotify didn’t load. <a href={trackLink(record.track)}>Open {record.title} there</a>.</p>}
+          {record && help === "press" && <p>Press play below to hear it.</p>}
+          {record && help === "failed" && (
+            <>
+              <p>The Spotify player couldn’t load here.</p>
+              <a href={trackLink(record.track)}>Play {record.title} on Spotify</a>
+            </>
+          )}
         </div>
         <div ref={screen} className={s.screen} />
       </div>

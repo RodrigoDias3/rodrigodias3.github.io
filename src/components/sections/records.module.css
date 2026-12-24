@@ -28,6 +28,7 @@
 .caption { margin-top: 1.1rem; color: var(--mist); font-size: .95rem; line-height: 1.3; }
 .caption strong { display: block; color: var(--foam); font-weight: 700; }
 .now { text-align: center; color: var(--mist); }
+.now a { display: inline-block; margin-top: 1rem; padding: .8rem 1.4rem; border-radius: 99px; background: var(--lime); color: var(--deep); font-weight: 700; text-decoration: none; }
 .now:empty { display: none; }
 .screen { min-height: 152px; width: 100%; max-width: 30rem; }
 .screen iframe { display: block; border-radius: 12px; color-scheme: normal; }
