@@ -62,6 +62,8 @@ export function Nav() {
       return heroX;
     };
 
+    pool.drop = (at) => water.disturb(at, 8, 5);
+
     let x = -1, y = -60, vx = 0, vy = 0, turn = 0, afloat = false, last = scrollY;
     const floor = () => innerHeight - el.offsetHeight;
 
@@ -136,6 +138,7 @@ export function Nav() {
     if (!still) addEventListener("pointermove", move, { passive: true });
     ball.style.visibility = hat.style.visibility = "visible";
     return () => {
+      pool.drop = undefined;
       stop();
       ro.disconnect();
       removeEventListener("resize", measure);

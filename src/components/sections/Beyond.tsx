@@ -1,3 +1,4 @@
+import { Bauble } from "@/components/season/Bauble";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { WaveEdge } from "@/components/ui/WaveEdge";
@@ -12,6 +13,7 @@ export function Beyond() {
   return (
     <section id="beyond" className={s.beyond} aria-labelledby="beyond-title">
       <WaveEdge color="var(--deep-2)" />
+      <Bauble id="beyond" />
       <div className={`wrap ${s.top}`}>
         <div className={s.story}>
           <Lines text={beyond.heading} id="beyond-title" className={s.heading} />

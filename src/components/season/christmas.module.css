@@ -1,0 +1,33 @@
+/* Everything here is also marked data-only="christmas", so out of season it is not displayed. */
+.bauble { --cord: clamp(3rem, 8vw, 8.5rem); position: absolute; z-index: 4; top: -6px; right: calc(var(--edge) + 1.5vw); width: 44px; transform-origin: 50% 0; transition: translate .9s var(--ease); }
+.thread { display: block; width: 1.5px; height: var(--cord); margin-inline: auto; background: currentColor; opacity: .55; transition: height .7s var(--ease) .1s; }
+.bauble[data-taken] .thread { height: 0; }
+.bauble button { display: grid; place-items: center; width: 44px; height: 50px; margin-top: -3px; padding: 0; border: 0; background: none; transition: scale .4s var(--ease); }
+.bauble button:hover { scale: 1.14; }
+.bauble button:disabled { visibility: hidden; }
+
+.tree { position: absolute; right: calc(var(--edge) + 1vw); top: clamp(1rem, 4vw, 4rem); height: min(27vw, 28rem); width: auto; overflow: visible; }
+.star { fill: #f2cd2e; stroke: var(--deep); stroke-width: 3; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+.lamps circle { opacity: .3; }
+.tree[data-done] .lamps circle { opacity: 1; animation: glow 2s ease-in-out infinite; }
+.tree[data-done] .star { animation: star 1.4s var(--ease); fill: #fff3a8; }
+.hung { transform-origin: 20px 4px; animation: hang 1.6s ease-out; }
+.note { margin-top: 1.4rem; max-width: 27em; font-weight: 500; }
+
+.lights { position: absolute; left: 0; top: 0; overflow: hidden; pointer-events: none; }
+.bulb { animation: glow 4s ease-in-out infinite; }
+.wreath { position: absolute; inset: -4%; width: 108%; height: 108%; }
+
+.toast { position: fixed; z-index: 21; left: 50%; bottom: calc(var(--strip) + 1.6rem); translate: -50% 0; width: max-content; max-width: calc(100vw - 2rem); padding: .75rem 1.2rem; border-radius: 99px; background: var(--foam); color: var(--deep); font-weight: 600; box-shadow: 0 6px 24px #0006; animation: rise .5s var(--ease); }
+.toast:empty { display: none; }
+
+@keyframes glow { 50% { opacity: .35; } }
+@keyframes star { 0% { transform: scale(.4) rotate(-70deg); } }
+@keyframes hang { 0% { transform: rotate(26deg); } 30% { transform: rotate(-16deg); } 55% { transform: rotate(9deg); } 78% { transform: rotate(-4deg); } 100% { transform: none; } }
+@keyframes rise { from { opacity: 0; translate: -50% 1rem; } }
+@media (max-width: 800px) {
+  .bauble { --cord: 1.6rem; }
+  .tree { position: static; height: 21rem; margin: 0 auto 2.5rem; }
+}
+:global([data-snow="off"]) .bulb, :global([data-snow="off"]) .lamps circle { animation: none; }
+@media (prefers-reduced-motion: reduce) { .bulb, .lamps circle, .hung, .star, .toast { animation: none !important; } }

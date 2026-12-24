@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Lines } from "@/components/ui/Lines";
 import { SnowSwitch } from "@/components/season/SnowSwitch";
+import { Tree, TreeNote } from "@/components/season/Tree";
 import { WaveEdge } from "@/components/ui/WaveEdge";
 import { greetings, seasons } from "@/content/seasons";
 import { contact, site } from "@/content/site";
@@ -24,7 +25,10 @@ export function Contact() {
       <div className={`wrap ${s.inner}`}>
         <Lines text={contact.heading} id="contact-title" className={s.heading} />
         <div className={s.row}>
-          <p className={s.body}>{contact.body}</p>
+          <div>
+            <p className={s.body}>{contact.body}</p>
+            <TreeNote />
+          </div>
           <div>
             <a className={s.email} href={`mailto:${site.email}`}>{site.email}</a>
             <ul className={s.links}>
@@ -34,6 +38,7 @@ export function Contact() {
             </ul>
           </div>
         </div>
+        <Tree />
         <footer className={s.footer}>
           <p>{site.name}, {site.location}</p>
           {seasons.map(({ id }) => <p key={id} data-only={id}>{greetings[id]} <SnowSwitch /></p>)}

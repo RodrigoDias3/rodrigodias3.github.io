@@ -13,6 +13,8 @@ export const pool = {
   hero: 0,
   /** Makes a splash in the hero. Set by the hero while it is running. */
   splash: undefined as ((x: number, force: number) => void) | undefined,
+  /** Something fell into the navigation at x, 0 to 1. Set by the navigation. */
+  drop: undefined as ((x: number) => void) | undefined,
   set: (id: string, level: Level) => void levels.set(id, level),
   remove: (id: string) => void levels.delete(id),
   /** The highest water at x, or null if only the navigation has water. */

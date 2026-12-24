@@ -37,3 +37,14 @@
   .mini i { position: absolute; top: 0; bottom: 0; background: var(--deep); }
   details[open] .mini i { background: var(--lime); box-shadow: 0 0 0 2px var(--deep); }
 }
+
+/* At Christmas the lane ropes are strings of lights. */
+:global([data-season="christmas"]) .lane { background: linear-gradient(var(--deep), var(--deep)) 0 calc(100% - 5px) / 100% 1.5px no-repeat; }
+:global([data-season="christmas"]) .lane::before, :global([data-season="christmas"]) .lane::after { content: ""; position: absolute; inset: auto 0 -1px; height: 13px; background: radial-gradient(circle at 10px 50%, #d3202e 4.5px, transparent 5px), radial-gradient(circle at 50px 50%, #0e8a58 4.5px, transparent 5px); background-size: 80px 13px; animation: twinkle 3.2s ease-in-out infinite; }
+:global([data-season="christmas"]) .lane::after { background-image: radial-gradient(circle at 30px 50%, #e8a800 4.5px, transparent 5px), radial-gradient(circle at 70px 50%, #1f6fb2 4.5px, transparent 5px); animation-delay: -1.6s; }
+@keyframes twinkle { 50% { opacity: .3; } }
+:global([data-snow="off"]) .lane::before, :global([data-snow="off"]) .lane::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { :global([data-season="christmas"]) .lane::before, :global([data-season="christmas"]) .lane::after { animation: none; } }
+@media (max-width: 900px) {
+  :global([data-season="christmas"]) .mini { background: radial-gradient(circle at 5px 50%, #d3202e 2.6px, transparent 3px), radial-gradient(circle at 20px 50%, #e8a800 2.6px, transparent 3px), radial-gradient(circle at 35px 50%, #0e8a58 2.6px, transparent 3px), radial-gradient(circle at 50px 50%, #1f6fb2 2.6px, transparent 3px); background-size: 60px 10px; }
+}
