@@ -2,7 +2,7 @@ import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { WaveEdge } from "@/components/ui/WaveEdge";
 import { beyond } from "@/content/site";
-import { largest, srcSet } from "@/lib/asset";
+import { asset, largest, srcSet } from "@/lib/asset";
 import s from "./beyond.module.css";
 
 const sizes = ["(max-width: 800px) 50vw, 28vw", "(max-width: 800px) 64vw, 38vw"];
@@ -16,11 +16,15 @@ export function Beyond() {
           <Lines text={beyond.heading} id="beyond-title" className={s.heading} />
           <p data-rise="">{beyond.polo}</p>
         </div>
-        <div className={s.players}>
-          {beyond.players.map((p, i) => (
-            // eslint-disable-next-line @next/next/no-img-element -- static export with its own srcset
-            <img key={p.src} className={s[p.src]} src={largest(p.src, p.widths)} srcSet={srcSet(p.src, p.widths)} sizes={sizes[i]} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
-          ))}
+        <div className={s.side}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- vector file */}
+          <img className={s.crest} src={asset(beyond.crest.src)} width={164} height={228} alt={beyond.crest.alt} data-rise="" />
+          <div className={s.players}>
+            {beyond.players.map((p, i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- static export with its own srcset
+              <img key={p.src} className={s[p.src]} src={largest(p.src, p.widths)} srcSet={srcSet(p.src, p.widths)} sizes={sizes[i]} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
+            ))}
+          </div>
         </div>
       </div>
       <div className={s.pool}><WaveEdge color="var(--lime)" /></div>

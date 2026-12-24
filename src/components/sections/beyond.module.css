@@ -5,7 +5,9 @@
 .heading { width: 9em; position: relative; z-index: 1; }
 .story p { margin-top: clamp(1.4rem, 2.4vw, 2.4rem); font-size: clamp(1.1rem, 1.35vw, 1.4rem); line-height: 1.5; max-width: 29em; }
 /* Two moments of one match, standing in the water: the pool below covers their lower edge. */
-.players { position: relative; aspect-ratio: 100/52; }
+.side { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 1.2rem; }
+.crest { height: clamp(8.5rem, 13vw, 15rem); width: auto; }
+.players { position: relative; width: 100%; aspect-ratio: 100/40; }
 .polo, .throw { position: absolute; bottom: 0; transform: translateY(5%); }
 .polo { left: -14%; width: 54%; }
 .throw { right: 0; width: 70%; }
@@ -30,6 +32,7 @@
 @media (max-width: 800px) {
   .top { grid-template-columns: 1fr; gap: 0; }
   .story { padding-bottom: 2rem; }
+  .side { gap: 1.6rem; }
   .shot, .huddle, .duel { grid-column: 1 / 13; }
   .water { grid-column: 1 / 7; }
   .swim { grid-column: 7 / 13; }

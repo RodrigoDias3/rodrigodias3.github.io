@@ -49,6 +49,8 @@ export const team = {
 export const beyond = {
   heading: "Seven seasons without touching the bottom.",
   polo: "I played water polo for seven years at Sporting Clube de Portugal, until my second year of university. I was the pivô, the centre forward: you play with your back to the goal, hold your place under pressure, and open the space the others score from.",
+  /** The club’s own file, from sporting.pt. */
+  crest: { src: "/img/sporting-crest.svg", alt: "Crest of Sporting Clube de Portugal" },
   /** Cut out of match photographs, so that they can stand in the drawn water. */
   players: [
     { src: "polo", widths: [640, 1053], width: 1053, height: 665, alt: "Rodrigo in a green cap with number 3, holding the ball high" },
