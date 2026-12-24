@@ -1,0 +1,12 @@
+.tools { position: relative; background: var(--deep); padding-block: clamp(5rem, 9vw, 9rem) var(--gap); }
+.heading { max-width: 12em; }
+.places { display: flex; flex-wrap: wrap; gap: .2rem clamp(1.1rem, 2.4vw, 2.4rem); margin-block: clamp(2rem, 4vw, 3.5rem) 1.6rem; }
+.places button { background: none; border: 0; padding: 0; min-height: 44px; font-size: 1.1rem; font-weight: 600; color: var(--mist); position: relative; }
+.places button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; background: var(--lime); transform: scaleX(0); transform-origin: 0; transition: transform .5s var(--ease); }
+.places button:hover { color: var(--foam); }
+.places button[aria-pressed="true"] { color: var(--foam); }
+.places button[aria-pressed="true"]::after { transform: none; }
+.list { display: flex; flex-wrap: wrap; gap: 0 .55em; font-size: clamp(1.75rem, 4.3vw, 4.3rem); line-height: 1.16; font-weight: 700; letter-spacing: -.035em; }
+.list li { color: #58756a; transition: color .5s; }
+.list li[data-on] { color: var(--foam); }
+.interests { margin-top: clamp(2.5rem, 5vw, 5rem); max-width: 36em; color: var(--mist); font-size: 1.12rem; }

@@ -1,0 +1,47 @@
+.demo { --ink: var(--deep); display: grid; grid-template-columns: 7fr 5fr; gap: 1.4rem clamp(1.2rem, 3vw, 3rem); align-items: stretch; }
+.scene { color: var(--deep); --focus: var(--deep); background: color-mix(in srgb, var(--mist) 45%, var(--foam)); transition: background .8s; position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+.demo[data-night] .scene { background: #050c0a; --ink: var(--foam); color: var(--foam); --focus: var(--lime); }
+.scene svg { width: 100%; }
+.line { stroke: var(--ink); stroke-width: 3; fill: none; }
+.wall { fill: var(--foam); stroke: var(--ink); stroke-width: 3; transition: fill .8s; }
+.demo[data-night] .wall { fill: var(--deep-3); }
+.hole { fill: var(--deep); }
+.room path:first-child { fill: var(--mist); stroke: var(--ink); stroke-width: 3; transition: fill .3s; }
+.demo[data-night] .room path:first-child { fill: var(--deep); }
+.demo .room[data-on] path:first-child { fill: var(--lime); }
+.blind path { fill: var(--ink-soft); transform: scaleY(.09); transform-origin: 0 200px; transition: transform 2s linear; }
+.blind[data-down] path { transform: none; }
+.door path { fill: var(--foam); stroke: var(--ink); stroke-width: 3; }
+.demo[data-night] .door path { fill: var(--ink-soft); }
+.door circle { fill: var(--ink); }
+.door { transform-origin: 190px 0; transition: transform .7s var(--ease); }
+.door[data-open] { transform: scaleX(.24) skewY(-9deg); }
+.fan circle { fill: none; stroke: var(--ink); stroke-width: 3; }
+.fan path { fill: var(--ink); transform-origin: 420px 130px; }
+.fan[data-on] path { animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.sensor path { fill: var(--ink); }
+.sensor[data-on] path { fill: var(--lime); stroke: var(--ink); stroke-width: 3; }
+.bulb { fill: var(--foam); stroke: var(--ink); stroke-width: 3; }
+.glow { fill: var(--lime); opacity: 0; transition: opacity .5s; }
+.lamp[data-on] .glow { opacity: .28; }
+.lamp[data-on] .bulb { fill: var(--lime); }
+.buzz path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.buzz { opacity: 0; animation: buzz .42s; }
+@keyframes buzz { 30%, 70% { opacity: 1; } }
+.person { fill: var(--ink); animation: walk 2.6s linear both; }
+@keyframes walk { from { transform: translateX(-30px); } to { transform: translateX(670px); } }
+.world { display: flex; flex-wrap: wrap; gap: 0 1.8rem; padding: .3rem 1.2rem .7rem; }
+.world button { background: none; border: 0; padding: 0; min-height: 44px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.panel { background: var(--deep); color: var(--foam); padding: clamp(.8rem, 1.4vw, 1.3rem); display: flex; flex-direction: column; gap: .8rem; --focus: var(--lime); }
+.display { background: var(--lime); color: var(--deep); font: 600 1.2rem/1.35 var(--mono); padding: .7rem .9rem; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; flex: 1; }
+.keys button { background: var(--deep-3); border: 0; padding: .4rem .2rem; min-height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; transition: background .15s; }
+.keys button[data-red] { background: var(--ink-soft); }
+.keys button:hover { background: var(--foam); color: var(--deep); }
+.keys button:active { background: var(--lime); color: var(--deep); }
+.keys b { font-size: 1.35rem; line-height: 1.1; }
+.keys span { font-size: .82rem; line-height: 1.15; min-height: 1.15em; text-align: center; }
+.note { grid-column: 1 / -1; font-size: 1.15rem; font-weight: 600; min-height: 3.1em; padding-inline: 0; }
+@media (max-width: 900px) { .demo { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .buzz { opacity: 1; } .person { transform: translateX(310px); } }

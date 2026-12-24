@@ -1,0 +1,39 @@
+.journey { position: relative; padding-block: clamp(5rem, 9vw, 9rem) var(--gap); }
+.heading { max-width: 11em; margin-bottom: clamp(2.5rem, 5vw, 5rem); }
+.years { display: grid; grid-template-columns: repeat(5, 1fr); font: 500 .95rem var(--mono); }
+.years span { border-left: 1.5px solid color-mix(in srgb, var(--deep) 30%, transparent); padding: 0 0 .8rem .6rem; }
+.lane { position: relative; height: 84px;
+  /* A lane rope: floats on a line. */
+  background: radial-gradient(circle at 7px 50%, var(--deep) 3px, transparent 3.6px) 0 100% / 14px 8px repeat-x; }
+.lane:first-child { border-top: 1.5px solid var(--deep); }
+.laneName { position: absolute; left: 0; bottom: 12px; font-size: .85rem; font-weight: 600; color: var(--ink-soft); }
+.lane button { position: absolute; left: var(--x); width: calc(var(--w) - 3px); top: 14px; height: 50px; border: 0; background: var(--deep); color: var(--foam); text-align: left; padding: 0 .8rem; font-weight: 650; transition: background .3s, color .3s, transform .5s var(--ease); z-index: 1; }
+.lane button span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lane button[data-tight] { padding: 0; }
+.lane button[data-tight] span { position: absolute; left: 0; bottom: calc(100% - 50px); right: auto; transform: translate(-100%, -50%); bottom: 0; top: 50%; padding-right: .5rem; color: var(--deep); overflow: visible; height: 0; line-height: 0; }
+.lane button[data-open] { margin-left: calc(var(--edge) * -1); width: calc(var(--w) + var(--edge)); padding-left: var(--edge); }
+.lane button:hover { transform: translateY(-3px); }
+.lane button[aria-selected="true"] { background: var(--lime); color: var(--deep); box-shadow: 0 0 0 2.5px var(--deep); z-index: 2; }
+.lane button[data-now]::after { content: ""; position: absolute; left: 100%; top: 0; bottom: 0; width: 40px; background: inherit; clip-path: polygon(0 0, 100% 50%, 0 100%); transform: scaleX(.45); transform-origin: 0; }
+.panel { display: grid; grid-template-columns: 5fr 7fr; gap: 1.5rem; padding-top: 2.8rem; min-height: 23rem; animation: up .6s var(--ease); }
+@keyframes up { from { opacity: 0; transform: translateY(1rem); } }
+.panel h3 { font: 800 clamp(1.7rem, 3vw, 2.9rem)/1.04 var(--display); letter-spacing: -.03em; word-spacing: .09em; margin-bottom: .9rem; max-width: 10em; }
+.place { font-weight: 700; }
+.points { max-width: 40em; font-size: 1.12rem; }
+.points li + li { margin-top: .75rem; }
+.tools { margin-top: 1.4rem; font: 450 .92rem/1.5 var(--mono); color: var(--ink-soft); }
+.lane:has([data-open]) .laneName { display: none; }
+.stack { display: none; }
+@media (max-width: 900px) {
+  .chart { display: none; }
+  .stack { display: block; }
+  .stack > li { border-top: 2px solid var(--deep); }
+  .stack summary { list-style: none; display: grid; padding: 1rem 0 1.1rem; cursor: pointer; }
+  .stack summary::-webkit-details-marker { display: none; }
+  .stack strong { font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.15; margin: .9rem 0 .25rem; }
+  .stack details { padding-bottom: 0; }
+  .stack details[open] { padding-bottom: 1.6rem; }
+  .mini { position: relative; height: 10px; background: radial-gradient(circle at 5px 50%, color-mix(in srgb, var(--deep) 45%, transparent) 1.6px, transparent 2px) 0 50% / 10px 10px repeat-x; }
+  .mini i { position: absolute; top: 0; bottom: 0; background: var(--deep); }
+  details[open] .mini i { background: var(--lime); box-shadow: 0 0 0 2px var(--deep); }
+}

@@ -1,0 +1,20 @@
+.demo { display: grid; gap: 1.4rem; }
+.bars { position: relative; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; height: clamp(240px, 34vw, 460px); }
+.bars button { height: 100%; display: flex; align-items: flex-end; background: none; border: 0; padding: 0; }
+.bars span { display: block; width: 100%; background: var(--deep-3); transition: background .35s; text-align: center; padding-top: .5rem; }
+.bars [data-on] span { background: var(--lime); color: var(--deep); }
+.bars button:hover span { background: var(--mist); color: var(--deep); }
+.bars button[data-on]:hover span { background: var(--foam); }
+.bars b { font-weight: 700; font-size: clamp(.72rem, 1.2vw, 1rem); font-variant-numeric: tabular-nums; }
+.bars i { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--foam); pointer-events: none; font-style: normal; }
+.bars em { position: absolute; right: 0; bottom: .3rem; font-style: normal; font-size: .9rem; font-weight: 600; }
+.demo input { width: 100%; height: 44px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: grab; }
+.demo input::-webkit-slider-runnable-track { height: 3px; background: var(--mist); }
+.demo input::-moz-range-track { height: 3px; background: var(--mist); }
+.demo input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -12.5px; border-radius: 50%; background: var(--foam); border: 7px solid var(--lime); }
+.demo input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--foam); border: 7px solid var(--lime); }
+.demo label { display: flex; justify-content: space-between; font-size: .9rem; color: var(--mist); }
+.demo figcaption { display: flex; gap: 1.6rem; align-items: baseline; min-height: 5em; }
+.demo figcaption strong { font: 800 clamp(1.5rem, 2.6vw, 2.4rem)/1 var(--display); letter-spacing: -.03em; word-spacing: .09em; white-space: nowrap; min-width: 6.2em; }
+.demo figcaption p { max-width: 30em; }
+@media (max-width: 600px) { .demo figcaption { flex-direction: column; gap: .5rem; min-height: 7.5em; } }

@@ -1,0 +1,16 @@
+.demo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem clamp(1rem, 4vw, 4rem); }
+.phone { background: var(--foam); color: var(--deep); padding: 1.3rem clamp(1rem, 2.4vw, 2rem) .8rem; transition: background .4s; --focus: var(--deep); }
+.phone[data-offline] { background: var(--mist); }
+.phone header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .4rem; }
+.phone header button { display: flex; align-items: center; gap: .6rem; background: none; border: 0; padding: 0; min-height: 44px; font-weight: 600; }
+.phone i { width: 44px; height: 26px; border-radius: 13px; background: var(--deep); position: relative; }
+.phone i::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; top: 4px; left: 4px; background: var(--mist); transition: transform .35s var(--ease), background .35s; }
+.phone [aria-checked="true"] i::after { transform: translateX(18px); background: var(--lime); }
+.phone li { display: grid; grid-template-columns: 1fr 44px 4.6rem 44px; align-items: center; border-top: 1.5px solid color-mix(in srgb, var(--deep) 22%, transparent); padding-block: .45rem; }
+.phone li button { width: 44px; height: 44px; border: 0; background: none; font-size: 1.6rem; line-height: 1; font-weight: 500; }
+.phone li button:hover { background: var(--deep); color: var(--lime); }
+.phone output { text-align: center; font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; animation: land .5s var(--ease); }
+.phone em { font-style: normal; font-size: .85rem; margin-left: .5rem; background: var(--deep); color: var(--foam); padding: .1rem .4rem; }
+@keyframes land { from { transform: translateY(-.5rem); opacity: .2; } }
+.note { grid-column: 1 / -1; min-height: 3.2em; }
+@media (max-width: 720px) { .demo { grid-template-columns: 1fr; } }

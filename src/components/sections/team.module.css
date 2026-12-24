@@ -1,0 +1,10 @@
+.team { position: relative; margin-top: clamp(4.5rem, 10vw, 10rem); }
+.photo { aspect-ratio: 16/9; max-height: 96svh; width: 100%; }
+.photo img { object-position: 50% 60%; }
+.water { position: relative; margin-top: -4vw; padding-block: clamp(1.6rem, 3.4vw, 3.4rem) clamp(4rem, 8vw, 8rem); }
+.grid { display: grid; grid-template-columns: 7fr 5fr; gap: 1.8rem 1.5rem; align-items: start; }
+.heading { font-size: clamp(2.2rem, 6.2vw, 6.4rem); line-height: .94; max-width: 8.5em; }
+.text { font-size: 1.2rem; font-weight: 500; max-width: 30em; padding-top: .5rem; }
+.text p + p { margin-top: 1rem; }
+.text a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; font-weight: 750; text-decoration-thickness: 2.5px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .photo { aspect-ratio: 4/3; } }

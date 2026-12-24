@@ -1,0 +1,13 @@
+.nav { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: var(--strip); view-transition-name: nav; --focus: var(--deep); }
+.wave { position: absolute; left: 0; top: -20px; width: 100%; height: calc(100% + 20px); pointer-events: none; }
+.wave path { fill: var(--lime); }
+.nav ul { position: relative; display: flex; justify-content: space-between; height: calc(var(--strip-px) * 1px); padding-inline: calc(var(--edge) - .5rem); max-width: 1680px; margin-inline: auto; }
+.nav a { display: flex; align-items: center; height: 100%; padding: .55rem .5rem 0; color: var(--deep); font-size: .98rem; font-weight: 600; text-decoration: none; }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.nav a[aria-current] { font-weight: 850; }
+.nav :focus-visible { outline-offset: -5px; }
+.ball { position: fixed; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; will-change: transform; visibility: hidden; }
+.ball circle { fill: var(--foam); stroke: var(--deep); stroke-width: 2; }
+.ball path { fill: none; stroke: var(--deep); stroke-width: 1.5; }
+@media (max-width: 480px) { .nav a { font-size: .84rem; padding-inline: .3rem; } .nav ul { padding-inline: .7rem; } }
+@media print { .nav { display: none; } }

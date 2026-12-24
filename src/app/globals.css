@@ -1,0 +1,71 @@
+:root {
+  /* Colour */
+  --deep: #0a1613;
+  --deep-2: #11231e;
+  --deep-3: #1d352e;
+  --foam: #edf1e6;
+  --mist: #9db3a9;
+  --lime: #d2ff3a;
+  --ink-soft: #40534c;
+
+  /* Type */
+  --display: var(--font-display), "Arial Black", sans-serif;
+  --sans: var(--font-sans), system-ui, sans-serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
+  --h1: clamp(2.7rem, 7.4vw, 7.2rem);
+  --h2: clamp(2.1rem, 5.2vw, 5rem);
+  --h3: clamp(1.45rem, 2.4vw, 2.2rem);
+
+  /* Space */
+  --edge: clamp(1.15rem, 3.4vw, 3.5rem);
+  --gap: clamp(6rem, 13vw, 12rem);
+  --strip-px: 52;
+  --strip: calc(var(--strip-px) * 1px + env(safe-area-inset-bottom));
+
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--deep); color: var(--foam); scroll-padding-top: 4svh; -webkit-text-size-adjust: 100%; color-scheme: dark; }
+body { margin: 0; font: 400 1.0625rem/1.55 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; padding-bottom: 0; }
+img, svg, canvas { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08em; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h2 { font: 800 var(--h2)/.98 var(--display); letter-spacing: -.035em; word-spacing: .09em; text-wrap: balance; }
+h3 { font: 700 var(--h3)/1.12 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--lime); color: var(--deep); }
+:focus-visible { outline: 3px solid var(--focus, var(--lime)); outline-offset: 4px; border-radius: 2px; }
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+.wrap { padding-inline: var(--edge); max-width: 1680px; margin-inline: auto; }
+.on-light { --focus: var(--deep); background: var(--foam); color: var(--deep); }
+.on-lime { --focus: var(--deep); background: var(--lime); color: var(--deep); }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 50; background: var(--foam); color: var(--deep); padding: .8rem 1.2rem; font-weight: 700; }
+.skip:focus { top: 1rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Text and pictures come up out of the water. Without script nothing is hidden. */
+.js [data-rise] { opacity: 0; transform: translateY(2.2rem); }
+.js [data-rise][data-in] { opacity: 1; transform: none; transition: opacity .8s var(--ease) var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s); }
+.line { display: inline-block; overflow: clip; overflow-clip-margin: .02em; vertical-align: top; padding: .08em .05em .2em; margin: -.08em -.05em -.2em; }
+.line > span { display: inline-block; }
+.js [data-lines] .line > span { transform: translateY(118%) rotate(4deg); transform-origin: 0 100%; }
+.js [data-lines][data-in] .line > span { transform: none; transition: transform 1s var(--ease) calc(var(--i) * 45ms); }
+
+/* A new page rises like a tide. */
+::view-transition-old(.tide) { animation: none; }
+::view-transition-new(.tide) { animation: tide .75s var(--ease); }
+@keyframes tide { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: no-preference) { html:not(.lenis) { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .js [data-rise], .js [data-lines] .line > span { opacity: 1; transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

@@ -1,0 +1,43 @@
+"use client";
+import { useState } from "react";
+import { Lines } from "@/components/ui/Lines";
+import { WaveEdge } from "@/components/ui/WaveEdge";
+import { contact, site } from "@/content/site";
+import s from "./contact.module.css";
+
+export function Contact() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      location.href = `mailto:${site.email}`;
+    }
+  };
+  return (
+    <section id="contact" className={`on-lime ${s.contact}`} aria-labelledby="contact-title">
+      <WaveEdge color="var(--lime)" floats="contact" />
+      <div className={`wrap ${s.inner}`}>
+        <Lines text={contact.heading} id="contact-title" className={s.heading} />
+        <div className={s.row}>
+          <p className={s.body}>{contact.body}</p>
+          <div>
+            <a className={s.email} href={`mailto:${site.email}`}>{site.email}</a>
+            <ul className={s.links}>
+              <li><button type="button" onClick={copy}><span aria-live="polite">{copied ? "Copied" : "Copy email"}</span></button></li>
+              <li><a href={site.linkedin}>LinkedIn</a></li>
+              <li><a href={site.github}>GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+        <footer className={s.footer}>
+          <p>{site.name}, {site.location}</p>
+          <p>The water is one line of springs, written for this site.</p>
+          <a href="#top">Back to the surface</a>
+        </footer>
+      </div>
+    </section>
+  );
+}

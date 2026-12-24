@@ -1,0 +1,17 @@
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 2rem); }
+.phones img { width: 100%; border-radius: 7.5% / 3.5%; background: var(--deep-3); }
+.phones figcaption { padding-top: .8rem; font-weight: 600; }
+.phones figure:nth-child(even) { transform: translateY(clamp(1.2rem, 4vw, 4rem)); }
+@media (max-width: 640px) {
+  .phones { grid-template-columns: repeat(4, 62vw); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); scroll-padding-inline: var(--edge); padding-bottom: .5rem; }
+  .phones figure { scroll-snap-align: start; }
+  .phones figure:nth-child(even) { transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 641px) {
+    .phones figure { animation: drift linear both; animation-timeline: view(); }
+    .phones figure:nth-child(even) { animation-name: drift-more; }
+    @keyframes drift { from { transform: translateY(5rem); } to { transform: translateY(-2rem); } }
+    @keyframes drift-more { from { transform: translateY(11rem); } to { transform: translateY(-3rem); } }
+  }
+}

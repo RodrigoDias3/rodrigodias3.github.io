@@ -1,0 +1,18 @@
+.about { position: relative; padding-top: clamp(5rem, 14vh, 10rem); }
+.heading { font-size: var(--h1); max-width: 13.5em; }
+.chapter { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; padding-inline: var(--edge); max-width: 1680px; margin: clamp(4rem, 9vw, 9rem) auto 0; }
+.text h3 { font: 800 var(--h2)/1 var(--display); letter-spacing: -.035em; word-spacing: .09em; margin-bottom: 1.1rem; }
+.text p { max-width: 31em; font-size: 1.15rem; }
+.graduation .photo { grid-column: 1 / 6; aspect-ratio: 4/5; margin-left: calc(var(--edge) * -1); }
+.graduation .text { grid-column: 7 / 12; align-self: end; }
+.event { margin-top: clamp(4rem, 2vw, 5rem); }
+.event .photo { grid-column: 7 / 13; grid-row: 1; aspect-ratio: 5/6; }
+.event .text { grid-column: 2 / 6; grid-row: 1; align-self: center; }
+.plain .text { grid-column: 2 / 11; display: grid; grid-template-columns: 5fr 6fr; gap: 1.2rem 1.5rem; align-items: start; }
+@media (max-width: 760px) {
+  .chapter { display: block; margin-top: 4.5rem; }
+  .text { padding-top: 1.5rem; }
+  .graduation .photo { width: 82%; }
+  .event .photo { margin-left: 10%; margin-right: calc(var(--edge) * -1); }
+  .plain .text { display: block; padding-top: 0; }
+}
