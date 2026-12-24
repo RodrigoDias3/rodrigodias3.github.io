@@ -1,4 +1,4 @@
-.tools { position: relative; background: var(--deep); padding-block: clamp(5rem, 9vw, 9rem) var(--gap); }
+.tools { position: relative; background: var(--deep); padding-block: clamp(5rem, 9vw, 9rem) 0; overflow-x: clip; overflow-y: visible; }
 .heading { max-width: 12em; }
 .places { display: flex; flex-wrap: wrap; gap: .2rem clamp(1.1rem, 2.4vw, 2.4rem); margin-block: clamp(2rem, 4vw, 3.5rem) 1.6rem; }
 .places button { background: none; border: 0; padding: 0; min-height: 44px; font-size: 1.1rem; font-weight: 600; color: var(--mist); position: relative; }
@@ -6,7 +6,13 @@
 .places button:hover { color: var(--foam); }
 .places button[aria-pressed="true"] { color: var(--foam); }
 .places button[aria-pressed="true"]::after { transform: none; }
-.list { display: flex; flex-wrap: wrap; gap: 0 .55em; font-size: clamp(1.75rem, 4.3vw, 4.3rem); line-height: 1.16; font-weight: 700; letter-spacing: -.035em; }
-.list li { color: #58756a; transition: color .5s; }
-.list li[data-on] { color: var(--foam); }
-.interests { margin-top: clamp(2.5rem, 5vw, 5rem); max-width: 36em; color: var(--mist); font-size: 1.12rem; }
+.air { min-height: clamp(18rem, 44svh, 32rem); display: flex; align-items: flex-end; position: relative; z-index: 1; padding-bottom: 1.6rem; }
+.afloat { display: flex; flex-wrap: wrap; gap: 0 .5em; font: 800 clamp(1.9rem, 5.2vw, 5.4rem)/1.12 var(--display); letter-spacing: -.045em; }
+.afloat span { display: inline-block; animation: bob 4.2s ease-in-out infinite alternate; }
+.afloat li:nth-child(3n) span { animation-delay: -1.3s; }
+.afloat li:nth-child(3n + 1) span { animation-delay: -2.7s; animation-duration: 5s; }
+@keyframes bob { from { transform: translateY(-.06em) rotate(-.7deg); } to { transform: translateY(.07em) rotate(.7deg); } }
+.water { position: relative; padding-block: 2.2rem calc(var(--gap) + 1rem); }
+.sunk { display: flex; flex-wrap: wrap; gap: .1em 1em; font-size: clamp(1.1rem, 1.9vw, 1.9rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.4; max-width: 62rem; position: relative; z-index: 1; }
+.interests { margin-top: clamp(2.5rem, 5vw, 5rem); max-width: 36em; font-size: 1.12rem; font-weight: 500; }
+@media (max-width: 760px) { .air { min-height: 16rem; } }

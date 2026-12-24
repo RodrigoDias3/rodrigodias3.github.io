@@ -1,7 +1,17 @@
-.contact { position: relative; min-height: 92svh; display: flex; }
-.inner { width: 100%; display: flex; flex-direction: column; padding-top: clamp(4rem, 9vw, 8rem); padding-bottom: calc(var(--strip) + 1.2rem); }
-.heading { font-size: clamp(3rem, 10.4vw, 11.5rem); line-height: .9; }
-.row { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 1.5rem; margin-block: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.contact { position: relative; min-height: 100svh; display: flex; flex-direction: column; background: var(--deep); }
+.sky { position: relative; flex: 1; min-height: 60svh; padding-block: clamp(4.5rem, 12svh, 8rem) 9rem; overflow-x: clip; }
+.heading { font-size: min(9.4vw, 17svh); line-height: .92; max-width: 6em; }
+.goal { position: absolute; right: 1.5vw; bottom: 0; width: min(38vw, 82svh); height: auto; overflow: visible; transform-origin: 30% 100%; }
+.net path { fill: none; stroke: var(--foam); stroke-width: .8; }
+.back { fill: none; stroke: var(--foam); stroke-width: 2.5; opacity: .8; }
+.posts { fill: none; stroke: #fff; stroke-width: 8; stroke-linejoin: round; }
+.game { position: absolute; right: var(--edge); top: clamp(4.5rem, 12svh, 8rem); text-align: right; font-size: 1.15rem; font-weight: 600; }
+.game p[data-shot="goal"] { color: var(--lime); }
+.game button { background: none; border: 0; border-bottom: 2.5px solid var(--lime); padding: 0; min-height: 44px; font-weight: 700; }
+.game button:hover { color: var(--lime); }
+.water { position: relative; }
+.inner { display: flex; flex-direction: column; padding-top: 1.2rem; padding-bottom: calc(var(--strip) + 1.2rem); }
+.row { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 1.5rem; margin-block: clamp(1.4rem, 2.6vw, 3rem) clamp(2.2rem, 4vw, 4.5rem); align-items: start; }
 .body { font-size: 1.2rem; font-weight: 500; max-width: 25em; }
 .email { display: inline-block; font-size: clamp(1.18rem, 3.5vw, 3.3rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.15; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 3px no-repeat; transition: background-size .6s var(--ease); padding-bottom: .1em; }
 .email:hover { background-size: 0 3px; background-position: 100% 100%; }
@@ -9,4 +19,11 @@
 .links a, .links button { display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; font-size: 1.15rem; font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .footer { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; align-items: center; font-size: .95rem; font-weight: 500; }
 .footer a { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .sky { min-height: 74svh; padding-top: 9svh; }
+  .heading { font-size: min(15.4vw, 9svh); }
+  .goal { width: min(62vw, 52svh); right: -4vw; }
+  .game { position: static; text-align: left; margin-top: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .game { display: none; } }
 @media (max-width: 800px) { .row { grid-template-columns: 1fr; } .footer { flex-direction: column; align-items: flex-start; } }

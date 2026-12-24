@@ -1,4 +1,0 @@
-.photo { position: relative; overflow: clip; background: var(--deep-2); }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
-.grey { filter: grayscale(1) contrast(1.08) brightness(.82); }
-.colour { position: absolute; inset: 0; clip-path: inset(100% 0 0); will-change: clip-path; }

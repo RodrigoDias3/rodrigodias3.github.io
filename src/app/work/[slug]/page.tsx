@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Demo } from "@/components/demos/Demo";
-import { Lines } from "@/components/ui/Lines";
+import { Afloat } from "@/components/ui/Afloat";
 import { Phones } from "@/components/ui/Phones";
 import { WaveEdge } from "@/components/ui/WaveEdge";
 import { bySlug, projects } from "@/content/projects";
@@ -28,7 +28,7 @@ export default async function Case({ params }: Props) {
     <main id="content" tabIndex={-1} style={{ outline: "none" }}>
       <header className={`wrap ${s.head}`}>
         <Link href="/#work" className={s.back}>All work</Link>
-        <Lines as="h1" text={p.name} className={s.title} />
+        <h1 className={s.title}><Afloat text={p.name} /></h1>
         <p className={s.line} data-rise="">{p.line}</p>
         <dl className={s.facts}>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {p.links.length > 0 && <p className={s.links}>{p.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</p>}
@@ -68,7 +68,7 @@ export default async function Case({ params }: Props) {
 
       <Link href={`/work/${next.slug}/`} className={`on-lime ${s.next}`}>
         <WaveEdge color="var(--lime)" />
-        <span className="wrap"><span>Next</span><strong>{next.name}</strong><span>{next.line}</span></span>
+        <span className="wrap"><span>Next</span><strong><Afloat text={next.name} /></strong><span>{next.line}</span></span>
       </Link>
     </main>
   );

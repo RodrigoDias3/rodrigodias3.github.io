@@ -1,4 +1,4 @@
-/** Projects with a case study. The order here is the order on the home page. */
+/** Projects with a case study. The first six are the big ones on the home page, in this order. */
 export type DemoId = "matching" | "sync" | "validator" | "deciles" | "slash" | "home";
 export type Shot = { src: string; width: number; height: number; alt: string; caption?: string };
 
@@ -192,12 +192,16 @@ export const projects: Project[] = [
   },
 ];
 
+/** The big ones on the home page. The rest are listed under them, with their own page. */
+export const featured = projects.slice(0, 6);
+
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug);
 
 /** Smaller things, listed on the home page. */
-export type Small = { name: string; what: string; with: string; href?: string; image?: { src: string; width: number; height: number } };
+export type Small = { name: string; what: string; with: string; href?: string; /** Slug, if it has a case study. */ page?: string; image?: { src: string; width: number; height: number } };
 
 export const small: Small[] = [
+  { name: "Repeat purchase", what: "Which customers of a wholesaler will buy again within 90 days", with: "Python, scikit-learn", page: "repeat-purchase" },
   { name: "TecWeb", what: "Sign-up and sessions for Lusófona’s yearly tech week", with: "Django", href: "https://tecweb.ulusofona.pt/", image: { src: "tecweb", width: 1000, height: 442 } },
   { name: "Postcard", what: "A travel journal for iPhone that turns trips into postcards", with: "Swift, SwiftUI" },
   { name: "Star Wars chess", what: "Chess with nine odd pieces and move suggestions, graded 19.9 out of 20", with: "Java, Kotlin", href: "https://github.com/RodrigoDias3/StarWarsChess", image: { src: "chess", width: 1000, height: 885 } },

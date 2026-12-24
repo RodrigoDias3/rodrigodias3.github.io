@@ -25,24 +25,22 @@ export function HeroWater() {
       level = stage.querySelector<HTMLElement>("[data-hero-pool]")!.offsetTop;
     };
     const strip = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--strip-px")) || 52;
-    const measureGap = () => {
-      const [a, b] = name.querySelectorAll("span");
-      const ra = range(a!), rb = range(b!);
-      const oneLine = Math.abs(ra.top - rb.top) < 5;
-      pool.heroBallX = (oneLine ? (ra.right + rb.left) / 2 : Math.min(ra.right + 26, innerWidth - 28)) / innerWidth;
+    const ball = () => Math.min(44, 24 + innerWidth * 0.014);
+    /** The ball floats beside the portrait. Without room for it, it stays on the navigation. */
+    let room = true;
+    const measureRoom = () => {
+      const free = portrait.getBoundingClientRect().left;
+      room = free > ball() * 2.4;
+      pool.heroBallX = room ? (free * 0.48) / innerWidth : 0.86;
     };
     measureLevel();
-    pool.hero = 1;
+    measureRoom();
 
     if (prefersStill()) {
-      document.fonts.ready.then(() => !dead && measureGap());
-      pool.set("hero", () => {
-        const y = level - scrollY;
-        return y > -60 ? y : null;
-      });
-      const onResize = () => { measureLevel(); measureGap(); };
+      pool.set("hero", { level: () => (room && level - scrollY > -60 ? level - scrollY : null), ball: ball() });
+      const onResize = () => { measureLevel(); measureRoom(); };
       addEventListener("resize", onResize);
-      return () => { dead = true; removeEventListener("resize", onResize); pool.remove("hero"); pool.hero = 0; };
+      return () => { removeEventListener("resize", onResize); pool.remove("hero"); };
     }
 
     Promise.all([document.fonts.ready, portrait.decode().catch(() => {})]).then(() => {
@@ -50,16 +48,15 @@ export function HeroWater() {
     });
 
     function start() {
-      measureGap();
       const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" });
       const program = gl && build(gl);
       if (!gl || !program) {
-        pool.set("hero", () => (level - scrollY > -60 ? level - scrollY : null));
+        pool.set("hero", { level: () => (room && level - scrollY > -60 ? level - scrollY : null), ball: ball() });
         return () => {};
       }
       const at = (id: string) => gl.getUniformLocation(program, id);
       const u = Object.fromEntries(
-        ["size", "ratio", "time", "level", "lift", "portraitBox", "name", "portrait", "surface", "deep", "foam", "lime"].map((k) => [k, at(k)]),
+        ["size", "ratio", "time", "level", "rest", "stir", "portraitBox", "name", "portrait", "surface", "deep", "foam", "lime"].map((k) => [k, at(k)]),
       );
       gl.useProgram(program);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -71,31 +68,36 @@ export function HeroWater() {
       const css = getComputedStyle(document.documentElement);
       for (const c of ["deep", "foam", "lime"]) gl.uniform3fv(u[c]!, rgb(css.getPropertyValue(`--${c}`)));
 
-      const texture = (unit: number, filter: number) => {
+      const texture = (unit: number, filter: number, shrink = filter) => {
         gl.activeTexture(gl.TEXTURE0 + unit);
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, shrink);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       };
       texture(0, gl.LINEAR);
-      texture(1, gl.LINEAR);
+      texture(1, gl.LINEAR, gl.LINEAR_MIPMAP_LINEAR);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, portrait);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       texture(2, gl.NEAREST);
       gl.uniform1i(u.name!, 0);
       gl.uniform1i(u.portrait!, 1);
       gl.uniform1i(u.surface!, 2);
 
       const water = new Surface(COLUMNS);
-      let w = 0, h = 0, ratio = 1, quality = 1;
+      let w = 0, h = 0, ratio = 1, quality = 1, feet = 0;
+      const box = [0, 0, 0, 0];
       const letters = document.createElement("canvas");
 
       const resize = () => {
         w = stage.clientWidth;
         h = stage.clientHeight;
+        if (!w || !h) return;
         measureLevel();
-        measureGap();
+        measureRoom();
         ratio = Math.min(devicePixelRatio || 1, 1.75) * quality;
         canvas.width = Math.round(w * ratio);
         canvas.height = Math.round(h * ratio);
@@ -104,7 +106,10 @@ export function HeroWater() {
         gl.activeTexture(gl.TEXTURE0);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, letters);
         const s = stage.getBoundingClientRect(), r = portrait.getBoundingClientRect();
-        gl.uniform4f(u.portraitBox!, r.left - s.left, r.top - s.top, r.width, r.height);
+        box.splice(0, 4, r.left - s.left, r.top - s.top, r.width, r.height);
+        // On tall screens the photograph ends above the floor, so it sinks with the water.
+        feet = Math.max(0, h - strip() + 12 - (box[1]! + box[3]!));
+        gl.uniform1f(u.rest!, level);
         gl.uniform2f(u.size!, w, h);
         gl.uniform1f(u.ratio!, canvas.height / h);
       };
@@ -114,6 +119,7 @@ export function HeroWater() {
 
       // The pointer pushes water down when it crosses the line.
       let px = -1, py = 0;
+      const stir = { x: 0, y: 0, dx: 0, dy: 0 };
       const move = (e: PointerEvent) => {
         const box = stage.getBoundingClientRect();
         const x = e.clientX - box.left, y = e.clientY - box.top;
@@ -123,26 +129,29 @@ export function HeroWater() {
           const speed = Math.min(Math.hypot(x - px, y - py), 60);
           if (near > 0) water.disturb(x / w, Math.sign(y - py || 1) * speed * 0.045 * near, 4);
           if (crossed) water.disturb(x / w, (y - py) * 0.12, 5);
+          stir.dx = clamp(stir.dx + (x - px) * 0.5, 46);
+          stir.dy = clamp(stir.dy + (y - py) * 0.5, 46);
         }
-        px = x;
-        py = y;
+        px = stir.x = x;
+        py = stir.y = y;
       };
       const leave = () => (px = -1);
       stage.addEventListener("pointermove", move);
       stage.addEventListener("pointerleave", leave);
 
       let now = level, lastScroll = scrollY, slow = 0, seen = 0;
-      pool.splash = (x, force) => water.disturb(x, force, 6);
-      pool.set("hero", (x, t) => {
-        const top = stage.getBoundingClientRect().top;
-        if (top + h < 0) return null;
-        return top + now + water.at(x / w) + swell(x, t, 5);
+      pool.set("hero", {
+        ball: ball(),
+        splash: (x, force) => water.disturb(x, force, 6),
+        level: (x, t) => {
+          const top = stage.getBoundingClientRect().top;
+          return !room || top + h < 0 ? null : top + now + water.at(x / w) + swell(x, t, 5);
+        },
       });
 
       const stop = onTickWhileVisible(stage, (t, dt) => {
         const track = stage.parentElement!.offsetHeight - h;
         drained = track > 0 ? Math.min(Math.max(scrollY / track, 0), 1) : 0;
-        pool.hero = 1 - drained;
         const ease = drained * drained * (3 - 2 * drained);
         // Once drained, the level stays with the navigation while the section scrolls away.
         const floor = h - strip() - Math.min(0, stage.getBoundingClientRect().top);
@@ -159,7 +168,10 @@ export function HeroWater() {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, COLUMNS, 1, 0, gl.RED, gl.FLOAT, water.y);
         gl.uniform1f(u.time!, t % 3600);
         gl.uniform1f(u.level!, now);
-        gl.uniform1f(u.lift!, 1 - ease * 0.75);
+        gl.uniform4f(u.portraitBox!, box[0]!, box[1]! + feet * ease, box[2]!, box[3]!);
+        gl.uniform4f(u.stir!, stir.x, stir.y, stir.dx, stir.dy);
+        stir.dx *= Math.exp(-3.2 * dt);
+        stir.dy *= Math.exp(-3.2 * dt);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         if (!stage.dataset.live) stage.dataset.live = "";
 
@@ -186,19 +198,13 @@ export function HeroWater() {
       dead = true;
       cleanup();
       pool.remove("hero");
-      pool.splash = undefined;
-      pool.hero = 0;
     };
   }, []);
 
   return <canvas ref={ref} aria-hidden="true" />;
 }
 
-function range(el: Element) {
-  const r = document.createRange();
-  r.selectNodeContents(el);
-  return r.getBoundingClientRect();
-}
+const clamp = (v: number, most: number) => Math.max(-most, Math.min(most, v));
 
 /** Copies the heading letter by letter, so kerning and position match the page exactly. */
 function drawName(target: HTMLCanvasElement, name: HTMLElement, stage: HTMLElement, w: number, h: number, ratio: number) {

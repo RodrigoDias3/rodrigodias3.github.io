@@ -4,8 +4,9 @@ import { HeroWater } from "./HeroWater";
 import s from "./hero.module.css";
 
 /**
- * The page works without the simulation: this markup and CSS already show the name
- * cut by the waterline. HeroWater then draws the same scene, moving, on top.
+ * The page works without the simulation: this markup and CSS already show the
+ * portrait standing in the water with the name under it. HeroWater then draws the
+ * same scene, moving, on top. Nothing is ever laid over the portrait but water.
  */
 export function Hero() {
   const [first, last] = site.name.split(" ");
@@ -13,7 +14,6 @@ export function Hero() {
   return (
     <section className={s.hero} id="top" aria-label="Introduction">
       <div className={s.stage} data-hero-stage>
-        <div className={s.pool} data-hero-pool aria-hidden="true" />
         {/* eslint-disable-next-line @next/next/no-img-element -- drawn into the water by size and position */}
         <img
           className={s.portrait}
@@ -24,8 +24,8 @@ export function Hero() {
           width={p.width}
           height={p.height}
           alt={p.alt}
-          fetchPriority="high"
         />
+        <div className={s.pool} data-hero-pool aria-hidden="true" />
         <h1 className={s.name} data-hero-name>
           <span>{first}</span> <span>{last}</span>
         </h1>

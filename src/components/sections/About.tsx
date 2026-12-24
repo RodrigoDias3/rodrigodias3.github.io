@@ -1,24 +1,29 @@
-import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
 import { about } from "@/content/site";
+import { Lane } from "./Lane";
 import { Team } from "./Team";
 import s from "./about.module.css";
-
-const sizes = { graduation: "(max-width: 760px) 80vw, 36vw", event: "(max-width: 760px) 88vw, 42vw" };
 
 export function About() {
   return (
     <section id="about" className={s.about} aria-labelledby="about-title">
-      <div className="wrap"><Lines text={about.heading} id="about-title" className={s.heading} /></div>
-      {about.chapters.map((c) => (
-        <div key={c.title} className={`${s.chapter} ${"photo" in c ? s[c.photo] : s.plain}`}>
-          {"photo" in c && <Photo id={c.photo} sizes={sizes[c.photo]} className={s.photo} />}
-          <div className={s.text}>
-            <h3 data-rise="">{c.title}</h3>
-            <p data-rise="">{c.body}</p>
-          </div>
+      <Lane>
+        <div className={`${s.panel} ${s.opening}`}>
+          <h2 id="about-title" className={s.heading} data-moves="">{about.heading}</h2>
         </div>
-      ))}
+        {about.chapters.map((c) => (
+          <div key={c.title} className={`${s.panel} ${"photo" in c ? s[c.photo] : s.last}`}>
+            <div className={s.scene} data-moves="">
+              <h3 className={s.word}>
+                <span className="sr">{c.title}</span>
+                <span aria-hidden="true">{[...c.title].map((l, i) => (l === " " ? " " : <i key={i} data-floats="letter">{l}</i>))}</span>
+              </h3>
+              {"photo" in c && <div className={s.person} data-floats="person"><Photo id={c.photo} sizes="(max-width: 760px) 90vw, 50vw" /></div>}
+            </div>
+            <p className={s.text} data-moves="">{c.body}</p>
+          </div>
+        ))}
+      </Lane>
       <Team />
     </section>
   );

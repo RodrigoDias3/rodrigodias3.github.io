@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { small, type Small } from "@/content/projects";
 import { asset } from "@/lib/asset";
@@ -25,12 +26,13 @@ export function SmallWorks() {
               <b>{w.name}</b>
               <span>{w.what}</span>
               <span>{w.with}</span>
+              {w.page && <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>}
               {w.href && <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" strokeWidth="2" /></svg>}
             </>
           );
           return (
             <li key={w.name} onPointerEnter={() => { if (w.image) show(w.image); setOn(Boolean(w.image)); }}>
-              {w.href ? <a className={s.row} href={w.href}>{row}</a> : <div className={s.row}>{row}</div>}
+              {w.page ? <Link className={s.row} href={`/work/${w.page}/`}>{row}</Link> : w.href ? <a className={s.row} href={w.href}>{row}</a> : <div className={s.row}>{row}</div>}
             </li>
           );
         })}

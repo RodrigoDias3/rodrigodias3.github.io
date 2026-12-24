@@ -1,18 +1,52 @@
-.about { position: relative; padding-top: clamp(5rem, 14vh, 10rem); }
+.about { position: relative; }
+.word { font: 800 var(--size)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; }
+.word i { display: inline-block; font-style: normal; }
 .heading { font-size: var(--h1); max-width: 13.5em; }
-.chapter { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; padding-inline: var(--edge); max-width: 1680px; margin: clamp(4rem, 9vw, 9rem) auto 0; }
-.text h3 { font: 800 var(--h2)/1 var(--display); letter-spacing: -.035em; word-spacing: .09em; margin-bottom: 1.1rem; }
-.text p { max-width: 31em; font-size: 1.15rem; }
-.graduation .photo { grid-column: 1 / 6; aspect-ratio: 4/5; margin-left: calc(var(--edge) * -1); }
-.graduation .text { grid-column: 7 / 12; align-self: end; }
-.event { margin-top: clamp(4rem, 2vw, 5rem); }
-.event .photo { grid-column: 7 / 13; grid-row: 1; aspect-ratio: 5/6; }
-.event .text { grid-column: 2 / 6; grid-row: 1; align-self: center; }
-.plain .text { grid-column: 2 / 11; display: grid; grid-template-columns: 5fr 6fr; gap: 1.2rem 1.5rem; align-items: start; }
-@media (max-width: 760px) {
-  .chapter { display: block; margin-top: 4.5rem; }
-  .text { padding-top: 1.5rem; }
-  .graduation .photo { width: 82%; }
-  .event .photo { margin-left: 10%; margin-right: calc(var(--edge) * -1); }
-  .plain .text { display: block; padding-top: 0; }
+
+/* Stacked: every chapter is a pool of its own. */
+.lane { --size: min(15vw, 13rem); }
+.water, .level { display: none; }
+.panel { overflow: clip; }
+.opening { padding: clamp(5rem, 14vh, 10rem) var(--edge) 0; }
+.scene { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 4rem var(--edge) 0; }
+.word { margin-bottom: -.12em; }
+.person { width: min(44vw, 34rem); flex: none; height: min(30vw, 24rem); overflow: clip; }
+.text { background: var(--lime); color: var(--deep); padding: 2.5rem max(var(--edge), 100% - 46rem) 4rem var(--edge); font-size: 1.2rem; font-weight: 500; }
+@media (max-width: 760px) { .scene { display: block; } .person { width: 78vw; height: 62vw; margin: 1.5rem 0 0 auto; } }
+
+/* Swimming: the panels stand in a row and the stage stays while the page scrolls. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 521px) {
+  :global(.js) .lane {
+    --line: 60svh; --size: min(17vw, 36svh); --fig: 74svh;
+    --a: 88vw;
+    --b: calc(var(--size) * 3.65 + var(--fig) + 7vw);
+    --c: calc(var(--size) * 3.1 + var(--fig) * .92 + 9vw);
+    --d: max(100vw, var(--size) * 5.95 + 9vw);
+    height: calc(100svh + var(--a) + var(--b) + var(--c) + var(--d) - 100vw);
+  }
+  :global(.js) .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  :global(.js) .level { display: block; position: absolute; top: var(--line); }
+  :global(.js) .water { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+  :global(.js) .track { display: flex; width: max-content; }
+  :global(.js) .panel { position: relative; flex: none; height: 100svh; overflow: visible; padding: 0; width: var(--d); }
+  :global(.js) .opening { width: var(--a); }
+  :global(.js) .graduation { width: var(--b); }
+  :global(.js) .event { width: var(--c); }
+  :global(.js) .heading { position: absolute; left: var(--edge); top: 11svh; width: 88vw; font-size: min(7.4vw, 13svh); max-width: 12.6em; will-change: transform; }
+  :global(.js) .scene { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(100% - var(--line)); padding: 0; display: flex; justify-content: flex-start; gap: 3vw; will-change: transform; }
+  :global(.js) .word { margin: 0 0 -.16em; }
+  :global(.js) .word i { will-change: transform; transform-origin: 50% 80%; }
+  /* The photographs are cut straight at the bottom and the sides, so the water covers that part. */
+  :global(.js) .person { width: auto; height: calc(var(--fig) * .66); margin: 0; overflow: visible; will-change: transform; }
+  :global(.js) .person img { height: var(--fig); width: auto; max-width: none; }
+  :global(.js) .text { position: absolute; z-index: 3; left: 0; top: calc(var(--line) + 9svh); width: min(38rem, 84vw); padding: 0; background: none; font-size: clamp(1.1rem, 1.55vw, 1.7rem); line-height: 1.45; font-weight: 550; will-change: transform; }
+  :global(.js) .event .text { left: calc(var(--size) * .4); }
+  :global(.js) .last .text { left: calc(var(--size) * .75); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 521px) and (max-width: 760px), (prefers-reduced-motion: no-preference) and (min-height: 521px) and (max-aspect-ratio: 1/1) {
+  :global(.js) .lane { --line: 56svh; --size: min(27vw, 17svh); --fig: 50svh; --a: 104vw;
+    --b: calc(var(--size) * 3.3 + var(--fig) + 10vw); --c: calc(var(--size) * 2.9 + var(--fig) * .92 + 12vw); --d: calc(var(--size) * 5.95 + 12vw); }
+  :global(.js) .heading { font-size: min(13vw, 7.6svh); width: 90vw; top: 9svh; }
+  :global(.js) .scene { gap: 0; }
+  :global(.js) .text { top: calc(var(--line) + 6svh); left: 5vw; }
 }

@@ -11,6 +11,7 @@ const sizes = ["40vw", "(max-width: 800px) 96vw, 58vw"];
 export function Beyond() {
   return (
     <section id="beyond" className={s.beyond} aria-labelledby="beyond-title">
+      <WaveEdge color="var(--deep-2)" />
       <div className={`wrap ${s.top}`}>
         <Lines text={beyond.heading} id="beyond-title" className={s.heading} />
         {beyond.players.map((p, i) => (
@@ -21,10 +22,14 @@ export function Beyond() {
       <div className={`on-lime ${s.pool}`}>
         <WaveEdge color="var(--lime)" />
         <div className={`wrap ${s.poolText}`}>
-          <p>{beyond.polo}</p>
-          <Photo id="swim" sizes="(max-width: 800px) 100vw, 44vw" className={s.swim} />
+          <div className={s.story}>
+            <p>{beyond.polo}</p>
+            <Photo id="swim" sizes="50vw" className={s.swim} />
+          </div>
+          <Photo id="duel" sizes="(max-width: 800px) 100vw, 44vw" className={s.duel} />
         </div>
       </div>
+      <Photo id="shot" sizes="100vw" className={s.shot} />
       <LaneRopes text={beyond.music} />
     </section>
   );

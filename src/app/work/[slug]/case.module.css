@@ -1,6 +1,6 @@
 .head { padding-top: clamp(1.5rem, 4vh, 3rem); }
 .back { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }
-.title { font: 800 clamp(2.9rem, 12vw, 13rem)/.92 var(--display); letter-spacing: -.045em; word-spacing: .09em; margin-top: clamp(3rem, 14vh, 9rem); margin-left: -.04em; }
+.title { margin-top: clamp(2rem, 9vh, 6rem); }
 .line { font-size: clamp(1.4rem, 2.8vw, 2.6rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; max-width: 22em; margin-top: 1.6rem; text-wrap: balance; }
 .facts { display: grid; grid-template-columns: 3fr 1fr 2fr 6fr; gap: 1.2rem 2rem; margin-top: clamp(2.5rem, 6vw, 5rem); border-top: 1.5px solid var(--deep-3); padding-top: 1.2rem; }
 .facts dt { color: var(--mist); font-size: .95rem; }
@@ -25,10 +25,9 @@
 .outcome { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem 1.5rem; border-top: 2px solid var(--deep); padding-top: 1.7rem; margin-top: 3rem; }
 .outcome p { font-size: clamp(1.25rem, 1.9vw, 1.65rem); font-weight: 550; line-height: 1.35; max-width: 27em; }
 .next { position: relative; display: block; text-decoration: none; padding-block: clamp(3rem, 7vw, 6rem) calc(var(--strip) + 3rem); }
-.next span span { display: block; font-size: 1.15rem; font-weight: 550; max-width: 30em; }
+.next > span > span { display: block; font-size: 1.15rem; font-weight: 550; max-width: 30em; }
 .next > span { display: block; }
-.next strong { display: block; font: 800 clamp(2.6rem, 10vw, 10rem)/.95 var(--display); letter-spacing: -.045em; word-spacing: .09em; margin-block: .5rem 1rem; transition: transform .8s var(--ease); }
-.next:hover strong { transform: translateX(.12em); }
+.next strong { display: block; margin-block: .5rem 1rem; }
 @media (max-width: 800px) {
   .facts { grid-template-columns: 1fr 1fr; }
   .intro, .demoText, .list > div, .outcome { grid-template-columns: 1fr; }
