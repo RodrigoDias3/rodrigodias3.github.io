@@ -8,7 +8,7 @@ import s from "./team.module.css";
 export function Team() {
   return (
     <div className={s.team}>
-      <Photo id="jdc" sizes="100vw" className={s.photo} />
+      <div className="wrap"><Photo id="jdc" sizes="(max-width: 800px) 92vw, 76vw" className={s.photo} /></div>
       <div className={`on-lime ${s.water}`}>
         <WaveEdge color="var(--lime)" />
         <div className={`wrap ${s.grid}`}>

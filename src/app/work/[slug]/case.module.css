@@ -13,7 +13,7 @@
 .intro p { font-size: 1.2rem; max-width: 34em; }
 .shots { padding-bottom: clamp(5rem, 10vw, 10rem); }
 .shots > figure { overflow: clip; }
-.shots > figure img { width: 100%; }
+.shots > figure img { max-height: 76svh; width: auto; }
 .demo { padding-bottom: clamp(6rem, 12vw, 11rem); }
 .demoText { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem 1.5rem; margin-bottom: 2rem; }
 .demoText h2 { font: 800 clamp(1.8rem, 3.6vw, 3.4rem)/1 var(--display); letter-spacing: -.035em; word-spacing: .09em; }
@@ -32,5 +32,4 @@
 @media (max-width: 800px) {
   .facts { grid-template-columns: 1fr 1fr; }
   .intro, .demoText, .list > div, .outcome { grid-template-columns: 1fr; }
-  .shots > figure img { width: 180%; max-width: none; }
 }

@@ -40,7 +40,7 @@ export default async function Case({ params }: Props) {
       </div>
 
       {p.shots.length > 0 && (
-        <div className={`${s.shots} ${p.phones ? "wrap" : ""}`}>
+        <div className={`wrap ${s.shots}`}>
           {p.phones ? <Phones shots={p.shots} captions /> : p.shots.map((shot) => (
             <figure key={shot.src}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static export */}

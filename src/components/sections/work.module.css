@@ -32,11 +32,11 @@
 
 .skills-profile { background: var(--foam); color: var(--deep); --focus: var(--deep); }
 .skills-profile .head { grid-column: 9 / 13; grid-row: 1; align-self: center; }
-.skills-profile .visual { grid-column: 1 / 9; margin-left: calc(var(--edge) * -1); padding-right: 2rem; align-self: center; }
+.skills-profile .visual { grid-column: 1 / 9; padding-right: 2rem; align-self: center; }
 .skills-profile .meta { color: var(--ink-soft); }
 .skills-profile .more { color: var(--deep); }
 .skills-profile h3 { font-size: clamp(2rem, 4vw, 3.8rem); }
-.screen { overflow: clip; border: 2px solid var(--deep); border-left: 0; }
+.screen { overflow: clip; border: 2px solid var(--deep); }
 .screen img { width: 100%; }
 
 
@@ -50,8 +50,7 @@
   .visual { margin-top: 2.4rem; }
   .hovo .visual { margin-inline: calc(var(--edge) * -1); }
   .hovo .hint, .hovo .visual > div > div { padding-inline: var(--edge); }
-  .skills-profile .visual { padding: 0; margin-right: calc(var(--edge) * -1); }
-  .screen { border-right: 0; }
+  .skills-profile .visual { padding: 0; }
   .screen img { width: 170%; max-width: none; }
 }
 

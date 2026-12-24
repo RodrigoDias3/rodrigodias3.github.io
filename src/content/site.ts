@@ -54,7 +54,7 @@ export const beyond = {
     { src: "polo", widths: [640, 1053], width: 1053, height: 665, alt: "Rodrigo in a green cap with number 3, holding the ball high" },
     { src: "throw", widths: [640, 1383], width: 1383, height: 791, alt: "Rodrigo out of the water to the waist, arm back, about to throw" },
   ],
-  music: "Music is the other constant. So I tuned the pool: seven lane ropes, one for each season. Run across them.",
+  music: "Out of the water, music is the other constant.",
 };
 
 export const contact = {
@@ -78,6 +78,8 @@ export const photos = {
   event: { src: "event", widths: [640, 1200], width: 1200, height: 1476, alt: "Rodrigo smiling at an event, wearing a suit and a lanyard" },
   shot: { src: "shot", widths: [900, 2048], width: 2048, height: 1090, alt: "Rodrigo, number 3 in a green Sporting cap, about to shoot with a defender behind him" },
   duel: { src: "duel", widths: [630], width: 630, height: 540, alt: "Rodrigo, number 3 in a black cap, holding off a defender with one arm in the air" },
+  huddle: { src: "huddle", widths: [770], width: 770, height: 516, alt: "The Sporting team and coaches in a huddle beside the pool" },
+  water: { src: "ball-water", widths: [786], width: 786, height: 580, alt: "A yellow water polo ball floating on still water" },
   swim: { src: "swim", widths: [698], width: 698, height: 410, alt: "Rodrigo swimming beside a lane rope in a white cap with number 3" },
   jdc: { src: "jdc", widths: [800, 1600], width: 1600, height: 899, alt: "The Junior Data Consulting team on the steps of a yellow building" },
 } as const;
