@@ -1,21 +1,23 @@
 .beyond { background: var(--deep-2); padding-block: clamp(5rem, 6.5vw, 7.5rem) calc(var(--gap) + 2rem); position: relative; }
+.top { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: end; }
+.story { padding-bottom: clamp(3rem, 5vw, 5rem); }
+/* Three lines, reaching over the empty space above the players. */
+.heading { width: 9em; position: relative; z-index: 1; }
+.story p { margin-top: clamp(1.4rem, 2.4vw, 2.4rem); font-size: clamp(1.1rem, 1.35vw, 1.4rem); line-height: 1.5; max-width: 29em; }
 /* Two moments of one match, standing in the water: the pool below covers their lower edge. */
-.top { position: relative; min-height: clamp(31rem, 45vw, 44rem); }
-.heading { max-width: 9em; position: relative; z-index: 1; }
+.players { position: relative; aspect-ratio: 100/52; }
 .polo, .throw { position: absolute; bottom: 0; transform: translateY(5%); }
-.polo { left: 0; width: 41%; }
-.throw { right: var(--edge); width: 57%; }
-.pool { position: relative; padding-block: 2.5rem clamp(5rem, 8vw, 8rem); }
-.poolText { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(1.5rem, 5vw, 5rem); align-items: center; }
-.pool p { font-size: clamp(1.2rem, 1.75vw, 1.65rem); line-height: 1.42; font-weight: 550; max-width: 25em; }
-.duel { aspect-ratio: 630/540; max-height: 70svh; }
+.polo { left: -14%; width: 54%; }
+.throw { right: 0; width: 70%; }
+.pool { position: relative; height: clamp(4rem, 6vw, 6rem); background: var(--lime); }
 .more { position: relative; padding-top: clamp(3rem, 5vw, 5rem); }
 .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(.9rem, 1.7vw, 1.7rem); }
 .shot { grid-column: 1 / 9; aspect-ratio: 2048/1090; }
 .water { grid-column: 9 / 13; }
-.swim { grid-column: 1 / 6; }
-.huddle { grid-column: 6 / 13; aspect-ratio: 770/480; }
-.water, .swim { height: 0; min-height: 100%; }
+.duel { grid-column: 4 / 8; aspect-ratio: 630/560; }
+.swim { grid-column: 1 / 4; }
+.huddle { grid-column: 8 / 13; }
+.water, .swim, .huddle { height: 0; min-height: 100%; }
 .swim img { object-position: 40% 50%; }
 .water img { object-position: 12% 50%; }
 .music { margin-top: clamp(2.5rem, 4vw, 4rem); font-size: var(--h3); font-weight: 600; letter-spacing: -.02em; }
@@ -26,12 +28,11 @@
   }
 }
 @media (max-width: 800px) {
-  .top { min-height: 0; padding-bottom: 60vw; }
-  .polo { display: none; }
-  .throw { width: 94vw; right: 2vw; }
-  .poolText { grid-template-columns: 1fr; }
-  .shot, .huddle { grid-column: 1 / 13; }
+  .top { grid-template-columns: 1fr; gap: 0; }
+  .story { padding-bottom: 2rem; }
+  .shot, .huddle, .duel { grid-column: 1 / 13; }
   .water { grid-column: 1 / 7; }
   .swim { grid-column: 7 / 13; }
-  .water, .swim { height: auto; min-height: 0; aspect-ratio: 1; }
+  .water, .swim, .huddle { height: auto; min-height: 0; aspect-ratio: 1; }
+  .huddle { aspect-ratio: 770/516; }
 }
