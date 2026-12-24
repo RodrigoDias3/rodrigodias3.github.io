@@ -91,22 +91,26 @@ export function HeroWater() {
       let w = 0, h = 0, ratio = 1, quality = 1;
       const letters = document.createElement("canvas");
 
+      const words = stage.querySelector<HTMLElement>("[data-hero-words]")!;
       const resize = () => {
         w = stage.clientWidth;
         h = stage.clientHeight;
         if (!w || !h) return;
         measureLevel();
         measureGap();
-        ratio = Math.min(devicePixelRatio || 1, 1.75) * quality;
-        canvas.width = Math.round(w * ratio);
-        canvas.height = Math.round(h * ratio);
-        gl.viewport(0, 0, canvas.width, canvas.height);
+        sharpness();
         drawName(letters, name, stage, w, h, Math.min(devicePixelRatio || 1, 2));
         gl.activeTexture(gl.TEXTURE0);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, letters);
         const s = stage.getBoundingClientRect(), r = portrait.getBoundingClientRect();
         gl.uniform4f(u.portraitBox!, r.left - s.left, r.top - s.top, r.width, r.height);
         gl.uniform2f(u.size!, w, h);
+      };
+      const sharpness = () => {
+        ratio = Math.min(devicePixelRatio || 1, 1.75) * quality;
+        canvas.width = Math.round(w * ratio);
+        canvas.height = Math.round(h * ratio);
+        gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform1f(u.ratio!, canvas.height / h);
       };
       resize();
@@ -132,23 +136,26 @@ export function HeroWater() {
       stage.addEventListener("pointermove", move);
       stage.addEventListener("pointerleave", leave);
 
+      const touch = matchMedia("(pointer: coarse)").matches, navigation = strip();
       let now = level, lastScroll = scrollY, slow = 0, seen = 0;
       pool.splash = (x, force) => water.disturb(x, force, 6);
       pool.set("hero", (x, t) => {
-        const top = stage.getBoundingClientRect().top;
-        if (top + h < 0) return null;
-        return top + now + water.at(x / w) + swell(x, t, 5);
+        if (pool.heroTop + h < 0) return null;
+        return pool.heroTop + now + water.at(x / w) + swell(x, t, 5);
       });
 
       const stop = onTickWhileVisible(stage, (t, dt) => {
         const track = stage.parentElement!.offsetHeight - h;
-        drained = track > 0 ? Math.min(Math.max(scrollY / track, 0), 1) : 0;
+        const goal = track > 0 ? Math.min(Math.max(scrollY / track, 0), 1) : 0;
+        // A finger moves the page in uneven steps. The water follows them evenly.
+        drained = touch && goal < 1 ? drained + (goal - drained) * (1 - Math.exp(-20 * dt)) : goal;
+        pool.heroTop = stage.getBoundingClientRect().top;
         pool.hero = 1 - drained;
         const ease = drained * drained * (3 - 2 * drained);
         // Once drained, the level stays with the navigation while the section scrolls away.
-        const floor = h - strip() - Math.min(0, stage.getBoundingClientRect().top);
+        const floor = innerHeight - navigation - pool.heroTop;
         now = level + (floor - level) * ease;
-        stage.style.setProperty("--words", String(Math.max(0, 1 - drained * 3.2)));
+        words.style.opacity = Math.max(0, 1 - drained * 3.2).toFixed(3);
         const moved = scrollY - lastScroll;
         lastScroll = scrollY;
         if (Math.abs(moved) > 1) {
@@ -167,7 +174,7 @@ export function HeroWater() {
         // Slow device: draw fewer pixels instead of fewer frames.
         if (seen++ > 20 && quality > 0.6) {
           slow = dt > 0.026 ? slow + 1 : Math.max(0, slow - 0.5);
-          if (slow > 24) { quality -= 0.2; slow = 0; seen = 0; resize(); }
+          if (slow > 24) { quality -= 0.2; slow = 0; seen = 0; sharpness(); }
         }
       });
 

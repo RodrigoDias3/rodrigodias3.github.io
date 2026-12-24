@@ -11,6 +11,8 @@ export const pool = {
   heroBallX: 0.5,
   /** 1 at the top of the page, 0 once the hero has drained. */
   hero: 0,
+  /** Top of the hero on the screen, in pixels. It stays in place for a while, then scrolls away. */
+  heroTop: 0,
   /** Makes a splash in the hero. Set by the hero while it is running. */
   splash: undefined as ((x: number, force: number) => void) | undefined,
   /** Something fell into the navigation at x, 0 to 1. Set by the navigation. */

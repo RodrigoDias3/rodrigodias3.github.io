@@ -1,5 +1,5 @@
-.hero { height: 165svh; position: relative; }
-.stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; background: var(--deep);
+.hero { height: calc(65svh + 100lvh); position: relative; }
+.stage { position: sticky; top: 0; height: 100lvh; min-height: 560px; overflow: clip; background: var(--deep);
   --size: min(14.1vw, 31svh); --line: 57svh; }
 .pool { position: absolute; inset: var(--line) 0 0; background: var(--lime); }
 .portrait { position: absolute; left: 50%; top: 5svh; height: 96svh; width: auto; max-width: none; transform: translateX(-50%);
@@ -9,7 +9,7 @@
   color: transparent; background: linear-gradient(var(--foam) .56em, var(--deep) .56em); background-clip: text; padding-bottom: .2em; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y; }
 .stage[data-live] canvas { opacity: 1; }
-.words { position: absolute; left: var(--edge); right: var(--edge); bottom: calc(var(--strip) + 3.2svh); display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; color: var(--deep); pointer-events: none; opacity: var(--words, 1); }
+.words { position: absolute; left: var(--edge); right: var(--edge); bottom: calc(100lvh - 100svh + var(--strip) + 3.2svh); display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; color: var(--deep); pointer-events: none; }
 .words a { pointer-events: auto; }
 .role { font: 700 clamp(1.35rem, 2.05vw, 2.1rem)/1.1 var(--sans); letter-spacing: -.02em; max-width: 12em; margin: 0; text-wrap: balance; }
 .now { max-width: 23rem; font-weight: 500; line-height: 1.42; }
@@ -37,4 +37,4 @@
   .hero { height: auto; }
   .stage { position: relative; }
 }
-@media (prefers-reduced-motion: reduce) { .hero { height: 100svh; min-height: 560px; } }
+@media (prefers-reduced-motion: reduce) { .hero { height: 100lvh; min-height: 560px; } }

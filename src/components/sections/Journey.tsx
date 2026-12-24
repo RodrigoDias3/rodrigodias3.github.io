@@ -43,7 +43,7 @@ export function Journey() {
       <div className="wrap">
         <Lines text="Four lanes, often at the same time." id="journey-title" className={s.heading} />
 
-        <div className={s.chart}>
+        <div className={s.chart} data-twinkle="">
           <div className={s.years} aria-hidden="true">{years.map((y) => <span key={y}>{y}</span>)}</div>
           <div ref={list} role="tablist" aria-label="Career and studies, oldest first" onKeyDown={onKey}>
             {lanes.map((lane) => (

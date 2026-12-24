@@ -16,10 +16,11 @@ export function startSnow() {
   const still = prefersStill();
   const sky = document.createElement("canvas");
   sky.setAttribute("aria-hidden", "true");
-  sky.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none";
+  sky.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:6;pointer-events:none";
   document.body.appendChild(sky);
   const c = sky.getContext("2d")!;
 
+  const touch = matchMedia("(pointer: coarse)").matches;
   let w = 0, h = 0, flakes: Flake[] = [], powder: Powder[] = [];
   let off = document.documentElement.dataset.snow === "off";
   const flake = (y: number): Flake => {
@@ -27,15 +28,30 @@ export function startSnow() {
     return { x: Math.random() * w, y, r: 1.2 + near * 2.8, fall: 32 + near * 52, sway: Math.random() * 6.3 };
   };
   const resize = () => {
+    // On a phone the toolbar slides away while scrolling. That is not a new screen size.
+    if (touch && w === document.documentElement.clientWidth && innerHeight <= h) return;
     w = document.documentElement.clientWidth;
-    h = innerHeight;
-    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    h = Math.max(innerHeight, sky.clientHeight);
+    const ratio = touch ? 1.25 : Math.min(devicePixelRatio || 1, 1.5);
     sky.width = Math.round(w * ratio);
     sky.height = Math.round(h * ratio);
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
     flakes = still ? [] : Array.from({ length: Math.min(200, Math.round(45 + (w * h) / 11000)) }, () => flake(Math.random() * h));
   };
   resize();
+
+  // One round flake, drawn once and stamped everywhere.
+  const stamp = document.createElement("canvas");
+  stamp.width = stamp.height = 24;
+  const ink = stamp.getContext("2d")!;
+  ink.fillStyle = "#fff";
+  ink.arc(12, 12, 11, 0, 6.3);
+  ink.fill();
+  const drawn: number[] = [];
+  const dot = (x: number, y: number, r: number) => {
+    c.drawImage(stamp, x - r, y - r, r * 2, r * 2);
+    drawn.push(x - r - 2, y - r - 2, r * 2 + 4);
+  };
 
   // Ledges
   const ledges = new Map<Element, Ledge>();
@@ -66,6 +82,10 @@ export function startSnow() {
   const name = document.querySelector("[data-hero-name]");
   void document.fonts.ready.then(() => ledges.size && name?.querySelectorAll("span").forEach((s) => add(s, true)));
 
+  // Lights only glow while they are on the screen.
+  const near = new IntersectionObserver((seen) => seen.forEach((e) => e.target.toggleAttribute("data-near", e.isIntersecting)));
+  document.querySelectorAll("[data-twinkle]").forEach((e) => near.observe(e));
+
   // Cut-outs stand in front of the snow, and coloured water melts it.
   const cutouts = [...document.querySelectorAll<HTMLImageElement>("[data-cutout]")];
   /** No snow falls over light sections, where it would eat into the letters, or over the demos. */
@@ -93,23 +113,75 @@ export function startSnow() {
   addEventListener("resize", resize);
 
   let paint = 0, slide = 6, last = scrollY, slow = 0;
-  let solids: DOMRect[] = [], melts: DOMRect[] = [];
+
+  // Reading positions makes the browser stop and lay the page out, so that is done a few
+  // times a second, in page coordinates, and scrolling is added afterwards.
+  type Box = { left: number; right: number; top: number; bottom: number };
+  let solids: Box[] = [], melts: Box[] = [], stands: { shape: Shape; hero: boolean; left: number; top: number; w: number; h: number }[] = [];
+  /** Which parts of a cut-out are solid, at a quarter of its size. */
+  type Shape = { w: number; h: number; solid: Uint8Array };
+  const shapes = new Map<HTMLImageElement, Shape>();
+  const box = (e: Element): Box | undefined => {
+    const r = e.getBoundingClientRect();
+    return r.bottom < -h || r.top > h * 2 ? undefined : { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY };
+  };
+  const look = () => {
+    solids = [...[...ledges.values()].filter((l) => l.solid && l.visible).map((l) => l.el), ...dry].map(box).filter((b) => b !== undefined);
+    melts = waters.map(box).filter((b) => b !== undefined);
+    stands = [];
+    for (const img of cutouts) {
+      const r = img.getBoundingClientRect();
+      if (r.bottom < -h || r.top > h * 2 || !img.complete || !img.naturalWidth) continue;
+      const hero = img.hasAttribute("data-hero-portrait");
+      stands.push({ shape: shape(img), hero, left: r.left, top: r.top - (hero ? pool.heroTop : -scrollY), w: r.width, h: r.height });
+    }
+  };
+  const shape = (img: HTMLImageElement) => {
+    let known = shapes.get(img);
+    if (known) return known;
+    const k = document.createElement("canvas");
+    k.width = 200;
+    k.height = Math.round((200 * img.naturalHeight) / img.naturalWidth) || 200;
+    const g = k.getContext("2d", { willReadFrequently: true })!;
+    g.drawImage(img, 0, 0, k.width, k.height);
+    const { data } = g.getImageData(0, 0, k.width, k.height);
+    known = { w: k.width, h: k.height, solid: Uint8Array.from({ length: k.width * k.height }, (_, i) => (data[i * 4 + 3]! > 90 ? 1 : 0)) };
+    shapes.set(img, known);
+    return known;
+  };
+  /** True where somebody stands in front of the snow. */
+  const behind = (x: number, y: number) =>
+    stands.some((p) => {
+      const u = (x - p.left) / p.w, v = (y - p.top - (p.hero ? pool.heroTop : -scrollY)) / p.h;
+      return u >= 0 && u < 1 && v >= 0 && v < 1 && p.shape.solid[Math.floor(v * p.shape.h) * p.shape.w + Math.floor(u * p.shape.w)] === 1;
+    });
+  /** The waterline across the screen, read once per frame. */
+  const line = new Float32Array(41);
+  let dryLand = true;
+  const readLine = (t: number) => {
+    dryLand = pool.top(0, t) === null;
+    if (!dryLand) for (let i = 0; i < line.length; i++) line[i] = pool.top((i / (line.length - 1)) * w, t) ?? Infinity;
+  };
+  const waterAt = (x: number) => {
+    if (dryLand) return Infinity;
+    const p = Math.max(0, Math.min(0.9999, x / w)) * (line.length - 1), i = Math.floor(p);
+    return line[i]! + (line[i + 1]! - line[i]!) * (p - i);
+  };
   const settle = (t: number, dt: number) => {
-    const hero = (x: number) => pool.top(x, t) ?? Infinity;
-    for (const l of ledges.values()) if (l.visible) l.draw(still ? 90 : t, dt, l.el.parentElement === name ? hero : undefined);
+    for (const l of ledges.values()) if (l.visible) l.draw(still ? 90 : t, dt, l.el.parentElement === name ? waterAt : undefined);
   };
 
   const stop = still
     ? () => clearInterval(timer)
     : onTick((t, dt) => {
         off = document.documentElement.dataset.snow === "off";
+        readLine(t);
         paint += dt;
-        if (paint > 0.09) { settle(t, off ? 0 : paint); paint = 0; }
-
-        solids = [];
-        for (const l of ledges.values()) if (l.visible && l.solid) solids.push(l.el.getBoundingClientRect());
-        for (const e of dry) { const r = e.getBoundingClientRect(); if (r.top < h && r.bottom > 0) solids.push(r); }
-        melts = waters.map((e) => e.getBoundingClientRect()).filter((r) => r.top < h && r.bottom > 0);
+        if (paint > 0.16) {
+          look();
+          settle(t, off ? 0 : paint);
+          paint = 0;
+        }
 
         // Now and then a piece slides off by itself.
         slide -= dt;
@@ -122,38 +194,28 @@ export function startSnow() {
 
         const by = scrollY - last;
         last = scrollY;
-        c.clearRect(0, 0, w, h);
-        c.fillStyle = "#fff";
+        // Wipe only where something was drawn, not the whole screen.
+        for (let i = 0; i < drawn.length; i += 3) c.clearRect(drawn[i]!, drawn[i + 1]!, drawn[i + 2]!, drawn[i + 2]!);
+        drawn.length = 0;
         // Fainter once there is text to read.
         const strength = Math.max(0.6, 1 - (Math.max(0, scrollY - h) / h) * 0.8);
-        const wet = (x: number, y: number) => y > (pool.top(x, t) ?? h - MELT) || melts.some((r) => y > r.top - 20 && y < r.bottom);
+        const wet = (x: number, y: number) => y > Math.min(waterAt(x), innerHeight - MELT) || melts.some((r) => y + scrollY > r.top - 20 && y + scrollY < r.bottom);
         if (!off) flakes.forEach((f, i) => {
           f.y += f.fall * dt - by * (0.45 + f.r * 0.14);
           if (by > 0 && f.y < -24) f.y += h;
           const x = f.x + Math.sin(t * 0.7 + f.sway) * 14;
           if (f.y > h) return void (flakes[i] = flake(-8 - Math.random() * h * 0.5));
           if (f.y > 0 && wet(x, f.y)) {
-            const top = pool.top(x, t);
-            if (top !== null && Math.abs(f.y - top) < 5 && scrollY < h) pool.splash?.(x / w, f.r * 0.1);
+            const top = waterAt(x);
+            if (Math.abs(f.y - top) < 5 && scrollY < h) pool.splash?.(x / w, f.r * 0.1);
             // Coloured bands are crossed unseen, so that snow goes on below them.
-            if (top !== null && f.y > top) flakes[i] = flake(-8 - Math.random() * h * 0.5);
+            if (f.y > top) flakes[i] = flake(-8 - Math.random() * h * 0.5);
             return;
           }
-          if (solids.some((r) => x > r.left && x < r.right && f.y > r.top && f.y < r.bottom)) return;
+          if (solids.some((r) => x > r.left && x < r.right && f.y + scrollY > r.top && f.y + scrollY < r.bottom) || behind(x, f.y)) return;
           c.globalAlpha = (0.4 + f.r * 0.13) * strength;
-          c.beginPath();
-          c.arc(x, f.y, f.r, 0, 6.3);
-          c.fill();
+          dot(x, f.y, f.r);
         });
-
-        // Cut the snow out where somebody stands in front of it.
-        c.globalAlpha = 1;
-        c.globalCompositeOperation = "destination-out";
-        for (const img of cutouts) {
-          const r = img.getBoundingClientRect();
-          if (r.top < h && r.bottom > 0 && img.complete && img.naturalWidth) c.drawImage(img, r.left, r.top, r.width, r.height);
-        }
-        c.globalCompositeOperation = "source-over";
 
         powder = powder.filter((p) => (p.life -= dt) > 0);
         for (const p of powder) {
@@ -162,22 +224,21 @@ export function startSnow() {
           p.x += p.vx * dt;
           p.y += p.vy * dt - by;
           c.globalAlpha = Math.min(1, p.life * 1.6);
-          c.beginPath();
-          c.arc(p.x, p.y, p.r, 0, 6.3);
-          c.fill();
+          dot(p.x, p.y, p.r);
         }
 
         // Slow device: fewer flakes.
         slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 0.5);
         if (slow > 40 && flakes.length > 40) { flakes.length = Math.round(flakes.length * 0.6); slow = 0; }
       });
-  const timer = still ? window.setInterval(() => settle(2, 0.5), 400) : 0;
+  const timer = still ? window.setInterval(() => { readLine(2); settle(2, 0.5); }, 400) : 0;
 
   return () => {
     stop();
     io.disconnect();
     ro.disconnect();
     risen.disconnect();
+    near.disconnect();
     timers.forEach(clearTimeout);
     removeEventListener("pointermove", move);
     removeEventListener("pointerdown", move);

@@ -15,7 +15,7 @@ export function WaveEdge({ color, floats }: { color: string; floats?: string }) 
     const svg = ref.current!;
     const path = svg.querySelector("path")!;
     const water = new Surface(90);
-    let last = scrollY;
+    let last = scrollY, at = -1, top = 0;
     const height = (x: number, t: number) => HEIGHT * 0.5 + swell(x, t, 9) + water.at(x / innerWidth) * 0.7;
     const draw = (t: number) => {
       const w = svg.clientWidth;
@@ -26,7 +26,8 @@ export function WaveEdge({ color, floats }: { color: string; floats?: string }) 
     draw(2);
     if (floats)
       pool.set(floats, (x, t) => {
-        const top = svg.getBoundingClientRect().top;
+        if (t !== at || prefersStill()) top = svg.getBoundingClientRect().top;
+        at = t;
         return top < innerHeight ? Math.max(top + height(x, prefersStill() ? 2 : t), 44) : null;
       });
     const release = () => floats && pool.remove(floats);

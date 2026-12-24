@@ -43,6 +43,7 @@
 :global([data-season="christmas"]) .lane::before, :global([data-season="christmas"]) .lane::after { content: ""; position: absolute; inset: auto 0 -1px; height: 13px; background: radial-gradient(circle at 10px 50%, #d3202e 4.5px, transparent 5px), radial-gradient(circle at 50px 50%, #0e8a58 4.5px, transparent 5px); background-size: 80px 13px; animation: twinkle 3.2s ease-in-out infinite; }
 :global([data-season="christmas"]) .lane::after { background-image: radial-gradient(circle at 30px 50%, #e8a800 4.5px, transparent 5px), radial-gradient(circle at 70px 50%, #1f6fb2 4.5px, transparent 5px); animation-delay: -1.6s; }
 @keyframes twinkle { 50% { opacity: .3; } }
+:global([data-twinkle]:not([data-near])) .lane::before, :global([data-twinkle]:not([data-near])) .lane::after,
 :global([data-snow="off"]) .lane::before, :global([data-snow="off"]) .lane::after { animation: none; }
 @media (prefers-reduced-motion: reduce) { :global([data-season="christmas"]) .lane::before, :global([data-season="christmas"]) .lane::after { animation: none; } }
 @media (max-width: 900px) {

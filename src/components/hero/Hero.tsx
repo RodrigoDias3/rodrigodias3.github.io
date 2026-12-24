@@ -31,7 +31,7 @@ export function Hero() {
           <span>{first}</span> <span>{last}</span>
         </h1>
         <HeroWater />
-        <div className={s.words}>
+        <div className={s.words} data-hero-words="">
           <p className={s.role}>{hero.role}</p>
           <div className={s.now}>
             <p>{hero.now}</p>

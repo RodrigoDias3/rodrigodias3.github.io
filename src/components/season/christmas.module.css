@@ -16,6 +16,8 @@
 
 .lights { position: absolute; left: 0; top: 0; overflow: hidden; pointer-events: none; }
 .bulb { animation: glow 4s ease-in-out infinite; }
+/* Nothing glows while it is off the screen. */
+[data-twinkle]:not([data-near]) .bulb, .tree[data-twinkle]:not([data-near]) .lamps circle { animation: none; }
 .wreath { position: absolute; inset: -4%; width: 108%; height: 108%; }
 
 .toast { position: fixed; z-index: 21; left: 50%; bottom: calc(var(--strip) + 1.6rem); translate: -50% 0; width: max-content; max-width: calc(100vw - 2rem); padding: .75rem 1.2rem; border-radius: 99px; background: var(--foam); color: var(--deep); font-weight: 600; box-shadow: 0 6px 24px #0006; animation: rise .5s var(--ease); }

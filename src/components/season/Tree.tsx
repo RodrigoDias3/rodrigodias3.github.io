@@ -20,7 +20,7 @@ export function Tree() {
   const found = useFound();
   const done = found.length === baubles.length;
   return (
-    <svg className={s.tree} data-only="christmas" data-done={done || undefined} viewBox="0 0 320 430" role="img" aria-label={`Christmas tree with ${found.length} of ${baubles.length} baubles${done ? ", all lit" : ""}`}>
+    <svg className={s.tree} data-only="christmas" data-twinkle="" data-done={done || undefined} viewBox="0 0 320 430" role="img" aria-label={`Christmas tree with ${found.length} of ${baubles.length} baubles${done ? ", all lit" : ""}`}>
       <path d="M144 366h32v44h-32Z" fill="#5a3a22" />
       <path d="M118 402h84l-9 28h-66Z" fill="#d3202e" />
       {tiers.map((t, i) => (
