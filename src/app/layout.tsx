@@ -4,6 +4,7 @@ import { ViewTransition } from "react";
 import { Motion } from "@/components/ui/Motion";
 import { Nav } from "@/components/nav/Nav";
 import { site } from "@/content/site";
+import { seasonScript } from "@/lib/season";
 import "./globals.css";
 
 const display = localFont({ src: "../fonts/MonaSans-ExpandedExtraBold.woff2", weight: "800", variable: "--font-display", display: "swap" });
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("js");${seasonScript}` }} />
         <a className="skip" href="#content">Skip to content</a>
         <ViewTransition default="tide">{children}</ViewTransition>
         <Nav />

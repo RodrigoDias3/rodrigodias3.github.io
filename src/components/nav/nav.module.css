@@ -7,5 +7,7 @@
 .nav a[aria-current] { font-weight: 850; }
 .nav :focus-visible { outline-offset: -5px; }
 .ball { position: fixed; left: 0; top: 0; width: 36px; height: 36px; pointer-events: none; will-change: transform; visibility: hidden; }
+.hat { position: fixed; left: -4px; top: -23px; width: 42px; height: 35px; transform-origin: 22px 41px; pointer-events: none; will-change: transform; visibility: hidden; display: none; }
+:global([data-season="christmas"]) .hat { display: block; }
 @media (max-width: 480px) { .nav a { font-size: .84rem; padding-inline: .3rem; } .nav ul { padding-inline: .7rem; } }
 @media print { .nav { display: none; } }

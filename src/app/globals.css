@@ -69,3 +69,7 @@ html.lenis { height: auto; }
   .js [data-rise], .js [data-lines] .line > span { opacity: 1; transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Shown only in its season. See src/content/seasons.ts. */
+[data-only] { display: none; }
+[data-season="christmas"] [data-only="christmas"] { display: block; }

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { SantaHat } from "@/components/season/SantaHat";
 import { nav } from "@/content/site";
 import { asset } from "@/lib/asset";
 import { pool } from "@/lib/pool";
@@ -24,6 +25,7 @@ export function Nav() {
     const el = ref.current!;
     const wave = el.querySelector("path")!;
     const ball = el.querySelector<HTMLElement>("[data-ball]")!;
+    const hat = el.querySelector<HTMLElement>("[data-hat]")!;
     const links = [...el.querySelectorAll<HTMLAnchorElement>("[data-to]")];
     const water = new Surface(100);
     const still = prefersStill();
@@ -97,6 +99,8 @@ export function Nav() {
         turn += vx * dt * 6 * 2.4 + Math.sin(t * 1.4) * 0.12;
       }
       ball.style.transform = `translate(${(x - R).toFixed(1)}px,${(y - R).toFixed(1)}px) rotate(${turn.toFixed(1)}deg)`;
+      // The ball rolls under the hat, which only leans back a little.
+      hat.style.transform = `translate(${(x - R).toFixed(1)}px,${(y - R).toFixed(1)}px) rotate(${(-8 - Math.max(-14, Math.min(14, vx * 0.12))).toFixed(1)}deg)`;
 
       let now = -1;
       if (home) for (let i = 1; i < stops.length; i++) if (scrollY + 2 >= stops[i]!.at) now = i - 1;
@@ -130,7 +134,7 @@ export function Nav() {
       if (e.clientY > floor() - 20) water.disturb(e.clientX / innerWidth, Math.max(-1, Math.min(1, e.movementY * 0.15)), 2);
     };
     if (!still) addEventListener("pointermove", move, { passive: true });
-    ball.style.visibility = "visible";
+    ball.style.visibility = hat.style.visibility = "visible";
     return () => {
       stop();
       ro.disconnect();
@@ -157,6 +161,7 @@ export function Nav() {
         {/* eslint-disable-next-line @next/next/no-img-element -- one small file, always on screen */}
         <img src={asset("/img/ball-224.webp")} width={2 * R} height={2 * R} alt="" />
       </span>
+      <span className={s.hat} data-hat="" aria-hidden="true"><SantaHat /></span>
     </nav>
   );
 }

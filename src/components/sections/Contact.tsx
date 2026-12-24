@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Lines } from "@/components/ui/Lines";
 import { WaveEdge } from "@/components/ui/WaveEdge";
+import { greetings, seasons } from "@/content/seasons";
 import { contact, site } from "@/content/site";
 import s from "./contact.module.css";
 
@@ -34,6 +35,7 @@ export function Contact() {
         </div>
         <footer className={s.footer}>
           <p>{site.name}, {site.location}</p>
+          {seasons.map(({ id }) => <p key={id} data-only={id}>{greetings[id]}</p>)}
           <p>The water is one line of springs, written for this site.</p>
           <a href="#top">Back to the surface</a>
         </footer>
