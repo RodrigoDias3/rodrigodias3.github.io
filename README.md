@@ -33,7 +33,3 @@ Photographs are in `public/img`, named `name-width.webp`. Colours, type sizes an
 2. Push to `main`. `.github/workflows/deploy.yml` builds and publishes.
 
 For your own domain, set it in the same Pages settings and run the workflow again. The address and base path are read from there.
-
-## Credits
-
-Mona Sans and Spline Sans Mono, SIL Open Font License. Map boundaries: CAOP, Direção-Geral do Território, CC BY 4.0.
