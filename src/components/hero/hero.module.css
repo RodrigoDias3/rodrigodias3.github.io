@@ -1,51 +1,40 @@
 .hero { height: 165svh; position: relative; }
 .stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; background: var(--deep);
-  --size: min(14.1vw, 30svh); --line: 57svh; }
+  --size: min(14.1vw, 31svh); --line: 57svh; }
 .pool { position: absolute; inset: var(--line) 0 0; background: var(--lime); }
-.portrait { position: absolute; left: 50%; top: 5svh; height: 96svh; width: auto; max-width: none; transform: translateX(-50%); }
-/* The name hangs under the surface. The letters start a little below the box. */
-.name { position: absolute; left: 0; right: 0; top: calc(var(--line) + 6svh - .14em); margin: 0; text-align: center; white-space: nowrap;
-  font: 800 var(--size)/1 var(--display); letter-spacing: -.035em; color: var(--deep); }
+.portrait { position: absolute; left: 50%; top: 5svh; height: 96svh; width: auto; max-width: none; transform: translateX(-50%);
+  mask-image: linear-gradient(#000 0, #000 calc(var(--line) - 5svh), transparent calc(var(--line) - 5svh)); }
+.name { position: absolute; left: 0; right: 0; top: calc(var(--line) - .56em); margin: 0; text-align: center; white-space: nowrap;
+  font: 800 var(--size)/1 var(--display); letter-spacing: -.035em;
+  color: transparent; background: linear-gradient(var(--foam) .56em, var(--deep) .56em); background-clip: text; padding-bottom: .2em; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y; }
 .stage[data-live] canvas { opacity: 1; }
-.words { position: absolute; inset: 0 var(--edge) calc(100% - var(--line)); pointer-events: none; }
+.words { position: absolute; left: var(--edge); right: var(--edge); bottom: calc(var(--strip) + 3.2svh); display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; color: var(--deep); pointer-events: none; opacity: var(--words, 1); }
 .words a { pointer-events: auto; }
-.role { position: absolute; left: 0; top: 11svh; font: 700 clamp(1.5rem, 2.5vw, 2.9rem)/1.06 var(--sans); letter-spacing: -.025em; max-width: 8.5em; margin: 0; }
-.now { position: absolute; right: 0; top: 11svh; width: min(19rem, 23vw); font-weight: 500; line-height: 1.45; }
+.role { font: 700 clamp(1.35rem, 2.05vw, 2.1rem)/1.1 var(--sans); letter-spacing: -.02em; max-width: 12em; margin: 0; text-wrap: balance; }
+.now { max-width: 23rem; font-weight: 500; line-height: 1.42; }
 .now p { margin: 0 0 .9rem; }
-.cta { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 750; font-size: 1.1rem; text-decoration: none; border-bottom: 2.5px solid var(--lime); }
+.cta { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 750; font-size: 1.1rem; text-decoration: none; border-bottom: 2.5px solid currentColor; }
 .cta svg { transition: transform .4s var(--ease); }
 .cta:hover svg { transform: translateY(4px); }
 
-/* No room beside the portrait: the words go under the name, into the water. */
-@media (max-width: 760px), (max-aspect-ratio: 27/20) {
-  .stage { --size: min(14.1vw, 24svh); --line: 52svh; }
-  .name { top: calc(var(--line) + 4svh - .14em); }
-  .words { inset: auto var(--edge) calc(var(--strip) + 3.2svh); display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; color: var(--deep); opacity: var(--words, 1); --focus: var(--deep); }
-  .role, .now { position: static; width: auto; }
-  .now { max-width: 25rem; }
-  .cta { border-color: currentColor; }
-}
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .stage { --size: min(19.6vw, 15svh); --line: 46svh; }
-  .portrait { top: 3svh; height: 74svh; }
-  .name { text-align: left; left: calc(var(--edge) - .04em); line-height: .84; top: calc(var(--line) + 3.6svh); }
+  .stage { --size: min(19.6vw, 15svh); --line: 50svh; }
+  .portrait { top: 4svh; height: 78svh; }
+  .name { text-align: left; left: calc(var(--edge) - .04em); line-height: .88; }
   .name span { display: block; }
   .words { display: block; }
   .role { font-size: clamp(1.3rem, 5.6vw, 2.2rem); margin-bottom: .6rem; max-width: 13em; }
-  .now { max-width: 34rem; font-size: .97rem; line-height: 1.4; }
+  .now { max-width: 34rem; font-size: .97rem; }
   .now p { margin-bottom: .3rem; }
 }
 @media (max-width: 760px) and (max-height: 740px) and (orientation: portrait) {
-  .stage { --size: min(18vw, 13svh); --line: 37svh; }
-  .portrait { height: 62svh; }
+  .stage { --size: min(18vw, 13svh); --line: 39svh; }
+  .portrait { height: 66svh; }
   .now { font-size: .92rem; line-height: 1.36; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { height: auto; }
-  .stage { position: relative; --line: 330px; --size: 14.1vw; }
-  .portrait { top: 24px; height: 640px; }
-  .name { top: calc(var(--line) + 20px); }
-  .role, .now { top: 32px; }
+  .stage { position: relative; }
 }
 @media (prefers-reduced-motion: reduce) { .hero { height: 100svh; min-height: 560px; } }

@@ -25,13 +25,9 @@ export function WaveEdge({ color, floats }: { color: string; floats?: string }) 
     };
     draw(2);
     if (floats)
-      pool.set(floats, {
-        ball: innerWidth < 800 ? 26 : 34,
-        splash: (x, force) => water.disturb(x, force, 5),
-        level: (x, t) => {
-          const y = svg.getBoundingClientRect().top + height(x, prefersStill() ? 2 : t);
-          return y > 44 && y < innerHeight ? y : null;
-        },
+      pool.set(floats, (x, t) => {
+        const top = svg.getBoundingClientRect().top;
+        return top < innerHeight ? Math.max(top + height(x, prefersStill() ? 2 : t), 44) : null;
       });
     const release = () => floats && pool.remove(floats);
     if (prefersStill()) return () => void release();

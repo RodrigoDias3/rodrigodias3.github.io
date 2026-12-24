@@ -1,4 +1,0 @@
-.box { display: block; container-type: inline-size; position: relative; }
-.letters { display: flex; justify-content: space-between; font: 800 calc(100cqw / var(--line))/.86 var(--display); letter-spacing: -.045em; white-space: nowrap; user-select: none; -webkit-user-select: none; padding-block: .06em .12em; }
-.letters i { display: inline-block; font-style: normal; will-change: transform; }
-@media (max-width: 700px) { .letters { display: block; font-size: min(calc(100cqw / var(--word)), 10rem); } .letters > span { display: block; } }

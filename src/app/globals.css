@@ -43,7 +43,7 @@ p { text-wrap: pretty; }
 html.lenis { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
-.wrap { padding-inline: var(--edge); max-width: 2200px; margin-inline: auto; }
+.wrap { padding-inline: var(--edge); max-width: 1680px; margin-inline: auto; }
 .on-light { --focus: var(--deep); background: var(--foam); color: var(--deep); }
 .on-lime { --focus: var(--deep); background: var(--lime); color: var(--deep); }
 .skip { position: fixed; left: 1rem; top: -5rem; z-index: 50; background: var(--foam); color: var(--deep); padding: .8rem 1.2rem; font-weight: 700; }

@@ -1,6 +1,6 @@
 # Rodrigo Dias, portfolio
 
-A static Next.js site. One line of springs simulates the water that runs through every page: the name lies under it in the hero, About is a length you swim sideways, and a water polo ball rides it down to a goal in the contact section. The ball can be picked up and thrown anywhere.
+A static Next.js site. One line of springs simulates the water that runs through every page: it cuts the name in the hero, drains into the navigation, and floods the contact section.
 
 ## Run it
 

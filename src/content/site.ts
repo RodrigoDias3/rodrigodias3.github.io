@@ -59,8 +59,6 @@ export const beyond = {
 
 export const contact = {
   heading: "The ball’s in your court.",
-  /** Under the goal, and what the visitor hears after a throw. */
-  game: { hint: "Throw the ball in the goal.", button: "Shoot for me", goal: "Goal! Your turn: write to me.", bar: "Off the bar. Again?", over: "Over the top. Again?" },
   body: "If you have a team that needs someone to own a delivery from the first question to production, or an idea worth arguing about, write to me.",
 };
 
@@ -75,9 +73,9 @@ export const nav = [
 
 /** Photographs. Widths match the files in public/img (name-width.webp). */
 export const photos = {
-  portrait: { src: "portrait", widths: [640, 1200], width: 1200, height: 1620, alt: "Rodrigo Dias in a navy suit and green tie, arms crossed" },
-  graduation: { src: "graduation", widths: [480, 760], width: 760, height: 774, alt: "Rodrigo smiling in a navy blazer on graduation day" },
-  event: { src: "event", widths: [480, 1000], width: 1000, height: 1085, alt: "Rodrigo smiling at an event, wearing a suit and a lanyard" },
+  portrait: { src: "portrait", widths: [640, 1100], width: 1100, height: 1484, alt: "Rodrigo Dias in a navy suit and green tie, arms crossed" },
+  graduation: { src: "graduation", widths: [640, 1200], width: 1200, height: 1498, alt: "Rodrigo smiling outdoors in a navy blazer on graduation day" },
+  event: { src: "event", widths: [640, 1200], width: 1200, height: 1476, alt: "Rodrigo smiling at an event, wearing a suit and a lanyard" },
   shot: { src: "shot", widths: [900, 2048], width: 2048, height: 1090, alt: "Rodrigo, number 3 in a green Sporting cap, about to shoot with a defender behind him" },
   duel: { src: "duel", widths: [630], width: 630, height: 540, alt: "Rodrigo, number 3 in a black cap, holding off a defender with one arm in the air" },
   swim: { src: "swim", widths: [698], width: 698, height: 410, alt: "Rodrigo swimming beside a lane rope in a white cap with number 3" },
