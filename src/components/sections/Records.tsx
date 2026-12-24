@@ -94,7 +94,7 @@ export function Records({ text }: { text: string }) {
         <ul>
           {records.map((r, i) => (
             <li key={r.track}>
-              <button type="button" className={s.sleeve} aria-pressed={i === on} aria-labelledby={`record-${r.track}`} onClick={(e) => pick(i, e.currentTarget)}>
+              <button type="button" data-snow="" className={s.sleeve} aria-pressed={i === on} aria-labelledby={`record-${r.track}`} onClick={(e) => pick(i, e.currentTarget)}>
                 <span className={s.vinyl} data-out={i === on || undefined} />
                 <span className={s.cover}><Cover of={r} /></span>
               </button>

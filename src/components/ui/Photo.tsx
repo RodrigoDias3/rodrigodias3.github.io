@@ -6,7 +6,7 @@ import s from "./photo.module.css";
 export function Photo({ id, sizes, className }: { id: PhotoId; sizes: string; className?: string }) {
   const p = photos[id];
   return (
-    <div className={`${s.photo} ${className ?? ""}`}>
+    <div className={`${s.photo} ${className ?? ""}`} data-snow="">
       {/* eslint-disable-next-line @next/next/no-img-element -- static export with its own srcset */}
       <img src={largest(p.src, p.widths)} srcSet={srcSet(p.src, p.widths)} sizes={sizes} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
     </div>

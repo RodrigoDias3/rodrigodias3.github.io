@@ -42,7 +42,7 @@ export default async function Case({ params }: Props) {
       {p.shots.length > 0 && (
         <div className={`wrap ${s.shots}`}>
           {p.phones ? <Phones shots={p.shots} captions /> : p.shots.map((shot) => (
-            <figure key={shot.src}>
+            <figure key={shot.src} data-snow="">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
               <img src={asset(`/img/${shot.src}-${shot.width}.webp`)} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" />
             </figure>
@@ -53,7 +53,7 @@ export default async function Case({ params }: Props) {
       {p.demo && (
         <section className={`wrap ${s.demo}`} aria-labelledby="demo-title">
           <div className={s.demoText}><h2 id="demo-title">{p.demo.title}</h2><p>{p.demo.body}</p></div>
-          <Demo id={p.demo.id} />
+          <div data-dry=""><Demo id={p.demo.id} /></div>
         </section>
       )}
 

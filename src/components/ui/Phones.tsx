@@ -8,7 +8,7 @@ export function Phones({ shots, captions = false }: { shots: Shot[]; captions?: 
       {shots.map((shot) => (
         <figure key={shot.src}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-          <img src={asset(`/img/${shot.src}-603.webp`)} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" />
+          <img src={asset(`/img/${shot.src}-603.webp`)} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" data-snow="" />
           {captions && shot.caption && <figcaption>{shot.caption}</figcaption>}
         </figure>
       ))}

@@ -1,6 +1,5 @@
 import { hero, photos, site } from "@/content/site";
 import { largest, srcSet } from "@/lib/asset";
-import { Snow } from "@/components/season/Snow";
 import { HeroWater } from "./HeroWater";
 import s from "./hero.module.css";
 
@@ -19,6 +18,7 @@ export function Hero() {
         <img
           className={s.portrait}
           data-hero-portrait
+          data-cutout=""
           src={largest(p.src, p.widths)}
           srcSet={srcSet(p.src, p.widths)}
           sizes="(max-width: 760px) 90vw, 46vw"
@@ -31,7 +31,6 @@ export function Hero() {
           <span>{first}</span> <span>{last}</span>
         </h1>
         <HeroWater />
-        <Snow />
         <div className={s.words}>
           <p className={s.role}>{hero.role}</p>
           <div className={s.now}>

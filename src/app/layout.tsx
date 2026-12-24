@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ViewTransition } from "react";
+import { Season } from "@/components/season/Season";
 import { Motion } from "@/components/ui/Motion";
 import { Nav } from "@/components/nav/Nav";
 import { site } from "@/content/site";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ViewTransition default="tide">{children}</ViewTransition>
         <Nav />
         <Motion />
+        <Season />
       </body>
     </html>
   );

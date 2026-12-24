@@ -67,7 +67,7 @@ export function SmartHome() {
         <svg viewBox="0 0 640 400" role="img" aria-label={`Model house. Door ${st.door ? "open" : "shut"}, blind ${st.blind ? "down" : "up"}, bedroom light ${st.bedroom ? "on" : "off"}, living room light ${st.living ? "on" : "off"}, alarm ${st.armed ? "on" : "off"}.`}>
           <path className={s.line} d="M10 350H630" />
           <path className={s.wall} d="M120 60H520V350H120Z" />
-          <path className={s.line} d="M104 60H536" />
+          <path className={s.line} d="M104 60H536" data-snow="" />
           <g className={s.room} data-on={st.bedroom || undefined}><path d="M160 100H280V180H160Z" /><path className={s.line} d="M220 100V180" /></g>
           <g className={s.room} data-on={st.living || undefined}><path d="M350 200H480V290H350Z" /></g>
           <g className={s.blind} data-down={st.blind || undefined}><path d="M350 200H480V290H350Z" /></g>
@@ -85,7 +85,7 @@ export function SmartHome() {
           <button type="button" onClick={() => act({ night: true })}>{st.night ? "Make it day" : "Make it night"}</button>
         </div>
       </div>
-      <div className={s.panel}>
+      <div className={s.panel} data-snow="">
         <p className={s.display} aria-hidden="true">
           {st.mode === "ready" ? <>Cooling: {st.fan ? "on" : "off"}<br />Alarm: {st.armed ? "on" : "off"}</> : <>{{ code: "Code", old: "Current code", new: "New code" }[st.mode]}<br />{"*".repeat(st.typed.length).padEnd(4, "_")}</>}
         </p>

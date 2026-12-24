@@ -52,6 +52,7 @@ export function Journey() {
                     key={e.id}
                     id={`tab-${e.id}`}
                     type="button"
+                    data-snow=""
                     role="tab"
                     aria-selected={e.id === id}
                     aria-controls="journey-panel"

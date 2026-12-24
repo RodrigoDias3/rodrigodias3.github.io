@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Lines } from "@/components/ui/Lines";
+import { SnowSwitch } from "@/components/season/SnowSwitch";
 import { WaveEdge } from "@/components/ui/WaveEdge";
 import { greetings, seasons } from "@/content/seasons";
 import { contact, site } from "@/content/site";
@@ -35,7 +36,7 @@ export function Contact() {
         </div>
         <footer className={s.footer}>
           <p>{site.name}, {site.location}</p>
-          {seasons.map(({ id }) => <p key={id} data-only={id}>{greetings[id]}</p>)}
+          {seasons.map(({ id }) => <p key={id} data-only={id}>{greetings[id]} <SnowSwitch /></p>)}
           <p>The water is one line of springs, written for this site.</p>
           <a href="#top">Back to the surface</a>
         </footer>

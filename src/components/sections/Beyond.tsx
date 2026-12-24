@@ -19,11 +19,11 @@ export function Beyond() {
         </div>
         <div className={s.side}>
           {/* eslint-disable-next-line @next/next/no-img-element -- vector file */}
-          <img className={s.crest} src={asset(beyond.crest.src)} width={164} height={228} alt={beyond.crest.alt} data-rise="" />
+          <img className={s.crest} src={asset(beyond.crest.src)} width={164} height={228} alt={beyond.crest.alt} data-rise="" data-cutout="" />
           <div className={s.players}>
             {beyond.players.map((p, i) => (
               // eslint-disable-next-line @next/next/no-img-element -- static export with its own srcset
-              <img key={p.src} className={s[p.src]} src={largest(p.src, p.widths)} srcSet={srcSet(p.src, p.widths)} sizes={sizes[i]} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
+              <img key={p.src} data-cutout="" className={s[p.src]} src={largest(p.src, p.widths)} srcSet={srcSet(p.src, p.widths)} sizes={sizes[i]} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />
             ))}
           </div>
         </div>

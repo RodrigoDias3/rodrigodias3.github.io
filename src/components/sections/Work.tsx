@@ -14,7 +14,7 @@ function Visual({ p }: { p: Project }) {
   const shot = p.shots[0];
   if (!shot) return null;
   return (
-    <div className={s.screen}>
+    <div className={s.screen} data-snow="">
       {/* eslint-disable-next-line @next/next/no-img-element -- static export with its own srcset */}
       <img src={asset(`/img/${shot.src}-1600.webp`)} srcSet={`${asset(`/img/${shot.src}-900.webp`)} 900w, ${asset(`/img/${shot.src}-1600.webp`)} 1600w`} sizes="(max-width: 900px) 100vw, 60vw" width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" />
     </div>
@@ -27,7 +27,7 @@ export function Work() {
       <WaveEdge color="var(--deep)" />
       <div className="wrap"><Lines text="Six problems I took apart." id="work-title" className={s.heading} /></div>
       {featured.map((p) => (
-        <article key={p.slug} className={`${s.project} ${s[p.slug]}`} aria-labelledby={`${p.slug}-title`}>
+        <article key={p.slug} className={`${s.project} ${s[p.slug]}`} data-foam={p.slug === "smart-home" || p.slug === "skills-profile" ? "" : undefined} aria-labelledby={`${p.slug}-title`}>
           {(p.slug === "smart-home" || p.slug === "skills-profile") && <WaveEdge color="var(--foam)" />}
           <div className={`wrap ${s.grid}`}>
             <header className={s.head}>
@@ -39,7 +39,7 @@ export function Work() {
                 <svg viewBox="0 0 34 14" width="34" height="14" aria-hidden="true"><path d="M0 7h32m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" /></svg>
               </Link>
             </header>
-            <div className={s.visual}>
+            <div className={s.visual} data-dry="">
               {p.slug !== "kalki" && p.demo && <p className={s.hint}><strong>{p.demo.title.replace(/([^?])$/, "$1.")}</strong> {p.demo.body}</p>}
               <Visual p={p} />
             </div>

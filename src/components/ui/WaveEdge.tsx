@@ -52,7 +52,7 @@ export function WaveEdge({ color, floats }: { color: string; floats?: string }) 
   }, [floats]);
 
   return (
-    <svg ref={ref} aria-hidden="true" height={HEIGHT} style={{ position: "absolute", left: 0, bottom: "calc(100% - 1px)", width: "100%", overflow: "visible", pointerEvents: "none" }}>
+    <svg ref={ref} aria-hidden="true" data-lime={color === "var(--lime)" || undefined} height={HEIGHT} style={{ position: "absolute", left: 0, bottom: "calc(100% - 1px)", width: "100%", overflow: "visible", pointerEvents: "none" }}>
       <path d={`M0 ${HEIGHT / 2}H4000V${HEIGHT + 1}H0Z`} fill={color} />
     </svg>
   );
