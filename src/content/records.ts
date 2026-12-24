@@ -1,22 +1,18 @@
-/** The record shelf in Beyond. One entry per record, in the order they stand. */
+/** The record shelf in Beyond. One entry per song, in the order they stand. */
 export type RecordEntry = {
   title: string;
   artist: string;
-  /** Why it is here, in a few words. */
-  note?: string;
-  /** Spotify address of the song or album, as "spotify:track:..." or "spotify:album:...". */
-  uri?: string;
-  /** Cover in public/img. Without one the sleeve is printed in these two colours. */
-  cover?: string;
-  colours: readonly [paper: string, ink: string];
+  /** The id in the song's Spotify address: open.spotify.com/track/<id>. */
+  track: string;
+  /** Cover in public/img. */
+  cover: string;
 };
 
-/* STAND-INS: replace with Rodrigo's own songs before this goes to main. */
 export const records: RecordEntry[] = [
-  { title: "Song one", artist: "Stand-in", note: "Your song goes here", colours: ["#d2ff3a", "#0a1613"] },
-  { title: "Song two", artist: "Stand-in", note: "Your song goes here", colours: ["#edf1e6", "#04704d"] },
-  { title: "Song three", artist: "Stand-in", note: "Your song goes here", colours: ["#04704d", "#edf1e6"] },
-  { title: "Song four", artist: "Stand-in", note: "Your song goes here", colours: ["#f2cd2e", "#0a1613"] },
-  { title: "Song five", artist: "Stand-in", note: "Your song goes here", colours: ["#1d352e", "#d2ff3a"] },
-  { title: "Song six", artist: "Stand-in", note: "Your song goes here", colours: ["#9db3a9", "#0a1613"] },
+  { title: "Intervalo", artist: "Per7ume with Rui Veloso", track: "1lJgjK9z9gcEmn08w5pWnh", cover: "record-intervalo-520.webp" },
+  { title: "Já não há canções de amor", artist: "Rui Veloso", track: "3uEARRieCasHCMUL9hddJB", cover: "record-cancoes-520.webp" },
+  { title: "Vienna", artist: "Billy Joel", track: "7gREIuHognJFspylIDJ94p", cover: "record-vienna-520.webp" },
+  { title: "BAILE INoLVIDABLE", artist: "Bad Bunny", track: "2lTm559tuIvatlT1u0JYG2", cover: "record-baile-520.webp" },
+  { title: "Trapped", artist: "Kolter", track: "7LhaYxesZoZQ8b9WJGuLDx", cover: "record-trapped-520.webp" },
+  { title: "Livin’ on a Prayer", artist: "Bon Jovi", track: "0ee1DiZF94NSqqpG0XHUzH", cover: "record-prayer-520.webp" },
 ];

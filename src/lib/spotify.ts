@@ -43,5 +43,5 @@ export async function createPlayer(box: HTMLElement, uri: string, onPlaying: (pl
   );
 }
 
-/** "spotify:track:123" as an address people can open. */
-export const spotifyLink = (uri: string) => `https://open.spotify.com/${uri.split(":").slice(1).join("/")}`;
+export const trackUri = (id: string) => `spotify:track:${id}`;
+export const trackLink = (id: string) => `https://open.spotify.com/track/${id}`;

@@ -1,12 +1,15 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { records, type RecordEntry } from "@/content/records";
 import { asset } from "@/lib/asset";
-import { createPlayer, spotifyLink, type Player } from "@/lib/spotify";
+import { createPlayer, trackLink, trackUri, type Player } from "@/lib/spotify";
 import { prefersStill } from "@/lib/ticker";
 import s from "./records.module.css";
 
-const colours = (r: RecordEntry) => ({ "--paper": r.colours[0], "--ink": r.colours[1] }) as CSSProperties;
+const Cover = ({ of }: { of: RecordEntry }) => (
+  // eslint-disable-next-line @next/next/no-img-element -- static export
+  <img src={asset(`/img/${of.cover}`)} width={520} height={520} alt="" loading="lazy" />
+);
 
 /** A shelf of records. Pick one and it slides out of its sleeve, lands on the deck and plays. */
 export function Records({ text }: { text: string }) {
@@ -20,28 +23,29 @@ export function Records({ text }: { text: string }) {
 
   useEffect(() => () => void player.current?.then((p) => p.destroy(), () => {}), []);
 
-  const play = (r: RecordEntry) => {
+  const play = (uri: string) => {
     setFailed(false);
-    setPlaying(!r.uri);
-    if (!r.uri) return;
+    setPlaying(false);
     if (player.current) {
-      void player.current.then((p) => { p.loadUri(r.uri!); p.play(); });
+      void player.current.then((p) => { p.loadUri(uri); p.play(); }, () => {});
       return;
     }
-    player.current = createPlayer(screen.current!, r.uri, setPlaying);
+    player.current = createPlayer(screen.current!, uri, setPlaying);
     player.current.catch(() => { player.current = undefined; setFailed(true); });
   };
 
   const pick = (i: number, sleeve: HTMLElement) => {
-    const r = records[i]!;
-    if (i === on) {
-      if (r.uri && player.current) void player.current.then((p) => p.togglePlay());
-      else setPlaying(!playing);
+    if (i === on && player.current) {
+      void player.current.then((p) => p.togglePlay(), () => {});
       return;
     }
     setOn(i);
-    play(r);
-    if (prefersStill()) return;
+    play(trackUri(records[i]!.track));
+    if (i === on) return;
+    // On a phone the deck sits below the shelf. Once the record is out, follow it down.
+    const still = prefersStill();
+    setTimeout(() => deck.current?.parentElement!.scrollIntoView({ block: "nearest", behavior: still ? "instant" : "smooth" }), still ? 0 : 450);
+    if (still) return;
     // Out of the sleeve first, then across to the deck.
     const from = sleeve.getBoundingClientRect(), to = deck.current!.getBoundingClientRect();
     const x = from.left + from.width / 2 - to.left - to.width / 2, y = from.top + from.height / 2 - to.top - to.height / 2;
@@ -62,43 +66,25 @@ export function Records({ text }: { text: string }) {
         <h3 data-rise="">{text}</h3>
         <ul>
           {records.map((r, i) => (
-            <li key={r.title}>
-              <button type="button" className={s.sleeve} style={colours(r)} aria-pressed={i === on} aria-label={`${r.title} ${r.artist}, ${i === on && playing ? "pause" : "play"}`} onClick={(e) => pick(i, e.currentTarget)}>
+            <li key={r.track}>
+              <button type="button" className={s.sleeve} aria-pressed={i === on} aria-labelledby={`record-${r.track}`} onClick={(e) => pick(i, e.currentTarget)}>
                 <span className={s.vinyl} data-out={i === on || undefined} />
-                <span className={s.cover}>
-                  {r.cover ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- static export
-                    <img src={asset(`/img/${r.cover}`)} width={300} height={300} alt="" loading="lazy" />
-                  ) : (
-                    <><strong>{r.title}</strong>{" "}<span>{r.artist}</span></>
-                  )}
-                </span>
+                <span className={s.cover}><Cover of={r} /></span>
               </button>
+              <p id={`record-${r.track}`} className={s.caption}><strong>{r.title}</strong> <span>{r.artist}</span></p>
             </li>
           ))}
         </ul>
       </div>
       <div className={s.player}>
         <div ref={deck} className={s.deck} data-playing={playing || undefined} aria-hidden="true">
-          <div className={s.disc} data-empty={!record || undefined} style={record && colours(record)}>
-            {record && (
-              <div className={s.label}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                {record.cover ? <img src={asset(`/img/${record.cover}`)} width={300} height={300} alt="" /> : <span>{record.title}</span>}
-              </div>
-            )}
+          <div className={s.disc} data-empty={!record || undefined}>
+            {record && <div className={s.label}><Cover of={record} /></div>}
           </div>
         </div>
         <div className={s.now} aria-live="polite">
-          {record ? (
-            <>
-              <p className={s.title}>{record.title}</p>
-              <p>{record.artist}{record.note && <>. {record.note}</>}</p>
-              {failed && record.uri && <p>Spotify didn’t load. <a href={spotifyLink(record.uri)}>Open the song there</a>.</p>}
-            </>
-          ) : (
-            <p className={s.title}>Pick a record.</p>
-          )}
+          {!record && <p>Pick a record.</p>}
+          {record && failed && <p>Spotify didn’t load. <a href={trackLink(record.track)}>Open {record.title} there</a>.</p>}
         </div>
         <div ref={screen} className={s.screen} />
       </div>
