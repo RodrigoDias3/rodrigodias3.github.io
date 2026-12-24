@@ -70,7 +70,7 @@ export function Records({ text }: { text: string }) {
                     // eslint-disable-next-line @next/next/no-img-element -- static export
                     <img src={asset(`/img/${r.cover}`)} width={300} height={300} alt="" loading="lazy" />
                   ) : (
-                    <><strong>{r.title}</strong><span>{r.artist}</span></>
+                    <><strong>{r.title}</strong>{" "}<span>{r.artist}</span></>
                   )}
                 </span>
               </button>
