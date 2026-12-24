@@ -14,8 +14,8 @@ export type RecordEntry = {
 /* STAND-INS: replace with Rodrigo's own songs before this goes to main. */
 export const records: RecordEntry[] = [
   { title: "Song one", artist: "Stand-in", note: "Your song goes here", colours: ["#d2ff3a", "#0a1613"] },
-  { title: "Song two", artist: "Stand-in", note: "Your song goes here", colours: ["#edf1e6", "#027f56"] },
-  { title: "Song three", artist: "Stand-in", note: "Your song goes here", colours: ["#027f56", "#edf1e6"] },
+  { title: "Song two", artist: "Stand-in", note: "Your song goes here", colours: ["#edf1e6", "#04704d"] },
+  { title: "Song three", artist: "Stand-in", note: "Your song goes here", colours: ["#04704d", "#edf1e6"] },
   { title: "Song four", artist: "Stand-in", note: "Your song goes here", colours: ["#f2cd2e", "#0a1613"] },
   { title: "Song five", artist: "Stand-in", note: "Your song goes here", colours: ["#1d352e", "#d2ff3a"] },
   { title: "Song six", artist: "Stand-in", note: "Your song goes here", colours: ["#9db3a9", "#0a1613"] },
