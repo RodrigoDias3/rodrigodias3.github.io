@@ -1,4 +1,4 @@
-/* Everything here is also marked data-only="christmas", so out of season it is not displayed. */
+/* Everything here is also marked data-only with its season, and is not displayed outside it. */
 .bauble { --cord: clamp(3rem, 8vw, 8.5rem); position: absolute; z-index: 4; top: -6px; right: calc(var(--edge) + 1.5vw); width: 44px; transform-origin: 50% 0; transition: translate .9s var(--ease); }
 .thread { display: block; width: 1.5px; height: var(--cord); margin-inline: auto; background: currentColor; opacity: .55; transition: height .7s var(--ease) .1s; }
 .bauble[data-taken] .thread { height: 0; }
@@ -17,8 +17,27 @@
 .lights { position: absolute; left: 0; top: 0; overflow: hidden; pointer-events: none; }
 .bulb { animation: glow 4s ease-in-out infinite; }
 /* Nothing glows while it is off the screen. */
-[data-twinkle]:not([data-near]) .bulb, .tree[data-twinkle]:not([data-near]) .lamps circle { animation: none; }
+[data-twinkle]:not([data-near]) .bulb, [data-twinkle]:not([data-near]) .spots, .tree[data-twinkle]:not([data-near]) .lamps circle { animation: none; }
 .wreath { position: absolute; inset: -4%; width: 108%; height: 108%; }
+
+.countdown { position: absolute; z-index: 2; left: var(--edge); top: clamp(1rem, 4svh, 2.6rem); color: var(--foam); font-weight: 600; line-height: 1.1; pointer-events: none; }
+.countdown strong { font: 800 clamp(1.5rem, 2.7vw, 2.9rem)/1.1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--lime); }
+.countdown:not(:has(span)) { display: none; }
+.countdown span { display: block; font-size: clamp(1rem, 1.3vw, 1.3rem); }
+
+.bauble .bunch { position: relative; }
+.bunch svg { position: absolute; left: 12px; top: 22px; rotate: 6deg; }
+.bunch svg:nth-child(1) { left: 2px; top: 5px; rotate: -14deg; }
+.bunch svg:nth-child(2) { left: 22px; top: 4px; rotate: 16deg; }
+.clock { height: min(25vw, 26rem); }
+.hand { transform-box: view-box; transform-origin: 50% 50%; transition: rotate 1.6s var(--ease); }
+.clock[data-done] { animation: strike .5s ease-in-out .9s 6 alternate; }
+@keyframes strike { to { rotate: 2.5deg; } }
+
+.disco { position: absolute; inset: 0; }
+.spots { position: absolute; inset: -40%; width: 180%; height: 180%; opacity: .26; pointer-events: none; animation: turn 40s linear infinite; }
+.mirrors { position: relative; overflow: visible; width: 100%; height: 100%; }
+@keyframes turn { to { transform: rotate(1turn); } }
 
 .toast { position: fixed; z-index: 21; left: 50%; bottom: calc(var(--strip) + 1.6rem); translate: -50% 0; width: max-content; max-width: calc(100vw - 2rem); padding: .75rem 1.2rem; border-radius: 99px; background: var(--foam); color: var(--deep); font-weight: 600; box-shadow: 0 6px 24px #0006; animation: rise .5s var(--ease); }
 .toast:empty { display: none; }
@@ -29,7 +48,10 @@
 @keyframes rise { from { opacity: 0; translate: -50% 1rem; } }
 @media (max-width: 800px) {
   .bauble { --cord: 1.6rem; }
+  .countdown { top: .9rem; }
+  .countdown span { display: inline; font-size: 1rem; }
+  .countdown strong { font-size: 1.15rem; }
   .tree { position: static; height: 21rem; margin: 0 auto 2.5rem; }
 }
-:global([data-snow="off"]) .bulb, :global([data-snow="off"]) .lamps circle { animation: none; }
-@media (prefers-reduced-motion: reduce) { .bulb, .lamps circle, .hung, .star, .toast { animation: none !important; } }
+:global([data-falling="off"]) .bulb, :global([data-falling="off"]) .spots, :global([data-falling="off"]) .lamps circle { animation: none; }
+@media (prefers-reduced-motion: reduce) { .spots, .clock, .bulb, .lamps circle, .hung, .star, .toast { animation: none !important; } }

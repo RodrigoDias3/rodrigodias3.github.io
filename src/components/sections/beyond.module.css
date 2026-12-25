@@ -1,4 +1,4 @@
-.beyond { background: var(--deep-2); padding-block: clamp(5rem, 6.5vw, 7.5rem) calc(var(--gap) + 2rem); position: relative; }
+.beyond { background: var(--deep-2); padding-block: clamp(5rem, 6.5vw, 7.5rem) calc(var(--gap) + 2rem); position: relative; overflow-x: clip; }
 .top { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: end; }
 .story { padding-bottom: clamp(3rem, 5vw, 5rem); }
 /* Three lines, reaching over the empty space above the players. */

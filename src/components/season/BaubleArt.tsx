@@ -1,7 +1,7 @@
 import { useId } from "react";
-import { baubles, type BaubleId } from "@/lib/christmas/found";
+import { baubles, type Place } from "@/lib/festive/found";
 
-const marks: Record<BaubleId, React.ReactNode> = {
+const marks: Record<Place, React.ReactNode> = {
   about: <path d="M3 25q8.5-6 17 0t17 0v5q-8.5 6-17 0t-17 0Z" fill="#fff" />,
   work: <path d="M4 20h32M3 26h34M4 32h32" stroke="#0a1613" strokeWidth="2.2" />,
   journey: <g fill="#d2ff3a"><circle cx="10" cy="22" r="2" /><circle cx="20" cy="19" r="2" /><circle cx="30" cy="22" r="2" /><circle cx="14" cy="31" r="2" /><circle cx="26" cy="31" r="2" /></g>,
@@ -10,7 +10,7 @@ const marks: Record<BaubleId, React.ReactNode> = {
 };
 
 /** One bauble in a 40 by 46 box, hanging from the middle of the top. */
-export function BaubleArt({ id }: { id: BaubleId }) {
+export function BaubleArt({ id }: { id: Place }) {
   const clip = useId();
   return (
     <g>

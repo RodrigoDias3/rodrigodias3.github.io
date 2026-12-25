@@ -1,7 +1,7 @@
 "use client";
-import { baubles, useFound } from "@/lib/christmas/found";
+import { baubles, useBaubles } from "@/lib/festive/found";
 import { BaubleArt } from "./BaubleArt";
-import s from "./christmas.module.css";
+import s from "./season.module.css";
 
 /** Each tier ends in a waterline, like everything else here. */
 const tiers = [
@@ -17,7 +17,7 @@ const spots = [[132, 146], [196, 232], [102, 250], [222, 330], [128, 336]] as co
 const lamps = [[160, 112], [182, 158], [118, 176], [150, 200], [212, 192], [84, 270], [150, 262], [186, 284], [236, 274], [60, 356], [100, 316], [166, 350], [190, 322], [256, 352], [160, 304]] as const;
 
 export function Tree() {
-  const found = useFound();
+  const found = useBaubles();
   const done = found.length === baubles.length;
   return (
     <svg className={s.tree} data-only="christmas" data-twinkle="" data-done={done || undefined} viewBox="0 0 320 430" role="img" aria-label={`Christmas tree with ${found.length} of ${baubles.length} baubles${done ? ", all lit" : ""}`}>
@@ -47,7 +47,7 @@ export function Tree() {
 
 /** Says what the tree still needs, and where to find it. */
 export function TreeNote() {
-  const found = useFound();
+  const found = useBaubles();
   const missing = baubles.filter((b) => !found.includes(b.id));
   return (
     <p className={s.note} data-only="christmas">

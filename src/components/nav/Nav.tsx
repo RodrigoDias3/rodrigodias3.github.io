@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { PartyHat } from "@/components/season/PartyHat";
 import { SantaHat } from "@/components/season/SantaHat";
 import { nav } from "@/content/site";
 import { asset } from "@/lib/asset";
@@ -164,7 +165,10 @@ export function Nav() {
         {/* eslint-disable-next-line @next/next/no-img-element -- one small file, always on screen */}
         <img src={asset("/img/ball-224.webp")} width={2 * R} height={2 * R} alt="" />
       </span>
-      <span className={s.hat} data-hat="" aria-hidden="true"><SantaHat /></span>
+      <span className={s.hat} data-hat="" aria-hidden="true">
+        <span data-only="christmas"><SantaHat /></span>
+        <span data-only="newyear"><PartyHat /></span>
+      </span>
     </nav>
   );
 }

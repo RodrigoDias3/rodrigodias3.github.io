@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { DiscoBall } from "@/components/season/DiscoBall";
 import { Wreath } from "@/components/season/Wreath";
 import { records, type RecordEntry } from "@/content/records";
 import { asset } from "@/lib/asset";
@@ -107,7 +108,7 @@ export function Records({ text }: { text: string }) {
       <div className={s.player}>
         <div ref={deck} className={s.deck} data-playing={playing || undefined} aria-hidden="true">
           <div className={s.disc} data-empty={!record || undefined}>
-            {!record && <Wreath />}
+            {!record && <><Wreath /><DiscoBall /></>}
             {record && <div className={s.label}><Cover of={record} /></div>}
           </div>
         </div>

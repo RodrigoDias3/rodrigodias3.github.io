@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { Lines } from "@/components/ui/Lines";
-import { SnowSwitch } from "@/components/season/SnowSwitch";
+import { Clock, ClockNote } from "@/components/season/Clock";
+import { StopSwitch } from "@/components/season/StopSwitch";
 import { Tree, TreeNote } from "@/components/season/Tree";
 import { WaveEdge } from "@/components/ui/WaveEdge";
 import { greetings, seasons } from "@/content/seasons";
@@ -28,6 +29,7 @@ export function Contact() {
           <div>
             <p className={s.body}>{contact.body}</p>
             <TreeNote />
+            <ClockNote />
           </div>
           <div>
             <a className={s.email} href={`mailto:${site.email}`}>{site.email}</a>
@@ -39,9 +41,10 @@ export function Contact() {
           </div>
         </div>
         <Tree />
+        <Clock />
         <footer className={s.footer}>
           <p>{site.name}, {site.location}</p>
-          {seasons.map(({ id }) => <p key={id} data-only={id}>{greetings[id]} <SnowSwitch /></p>)}
+          {seasons.map(({ id }) => <p key={id} data-only={id}>{greetings[id]} <StopSwitch season={id} /></p>)}
           <p>The water is one line of springs, written for this site.</p>
           <a href="#top">Back to the surface</a>
         </footer>

@@ -1,13 +1,18 @@
-import s from "./christmas.module.css";
+import type { Season } from "@/content/seasons";
+import s from "./season.module.css";
 
 const SWAG = 240, BULBS = 6, COUNT = 14;
-const colours = ["#ff5a4f", "#f2cd2e", "#d2ff3a", "#5cc8ff"];
+const palettes: Record<Season, readonly string[]> = {
+  christmas: ["#ff5a4f", "#f2cd2e", "#d2ff3a", "#5cc8ff"],
+  newyear: ["#f2cd2e", "#fff6d6", "#ffb84d"],
+};
 
 /** A string of lights along the top of a dark section. Wider screens simply show more of it. */
-export function Lights() {
+export function Lights({ season }: { season: Season }) {
+  const colours = palettes[season];
   const cord = `M0 6${`q${SWAG / 2} 74 ${SWAG} 0`.repeat(COUNT)}`;
   return (
-    <svg className={s.lights} data-only="christmas" data-twinkle="" width="100%" height="74" aria-hidden="true">
+    <svg className={s.lights} data-only={season} data-twinkle="" width="100%" height="74" aria-hidden="true">
       <path d={cord} fill="none" stroke="#4b6a5f" strokeWidth="2" />
       {/* Three groups that glow in turn, instead of every bulb by itself: far less for the browser to do. */}
       {[0, 1, 2].map((group) => (

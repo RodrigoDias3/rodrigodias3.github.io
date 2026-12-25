@@ -1,18 +1,23 @@
 import { pool } from "@/lib/pool";
 import { onTick, prefersStill } from "@/lib/ticker";
-import { makeLedge, type Ledge } from "./ledge";
+import type { Season } from "@/content/seasons";
+import { colours, dark, makeFireworks } from "./fireworks";
+import { newYear } from "./found";
+import { confetti, makeLedge, type Ledge } from "./ledge";
 
-type Flake = { x: number; y: number; r: number; fall: number; sway: number };
-type Powder = { x: number; y: number; vx: number; vy: number; r: number; life: number };
+type Flake = { x: number; y: number; r: number; fall: number; sway: number; kind: number };
+type Powder = { x: number; y: number; vx: number; vy: number; r: number; life: number; kind: number };
 
 const MELT = 26;
 
 /**
- * Snow for the whole site. It falls behind the cut-out photographs, stops on pictures
- * (never in front of them), melts in the water, and settles on everything marked
- * data-snow, on big headings and on the name. Brush it with the pointer and it falls off.
+ * What falls on the whole site: snow at Christmas, confetti and fireworks at New Year.
+ * It falls behind the cut-out photographs, stops on pictures (never in front of them),
+ * ends in the water, and settles on everything marked data-snow, on big headings and on
+ * the name. Brush it with the pointer and it falls off.
  */
-export function startSnow() {
+export function startSky(season: Season) {
+  const party = season === "newyear";
   const still = prefersStill();
   const sky = document.createElement("canvas");
   sky.setAttribute("aria-hidden", "true");
@@ -22,10 +27,11 @@ export function startSnow() {
 
   const touch = matchMedia("(pointer: coarse)").matches;
   let w = 0, h = 0, flakes: Flake[] = [], powder: Powder[] = [];
-  let off = document.documentElement.dataset.snow === "off";
+  let off = document.documentElement.dataset.falling === "off";
   const flake = (y: number): Flake => {
     const near = Math.random() ** 2;
-    return { x: Math.random() * w, y, r: 1.2 + near * 2.8, fall: 32 + near * 52, sway: Math.random() * 6.3 };
+    const size = party ? 2.8 + near * 2.4 : 1.2 + near * 2.8;
+    return { x: Math.random() * w, y, r: size, fall: 32 + near * 52, sway: Math.random() * 6.3, kind: Math.floor(Math.random() * 1000) };
   };
   const resize = () => {
     // On a phone the toolbar slides away while scrolling. That is not a new screen size.
@@ -36,20 +42,36 @@ export function startSnow() {
     sky.width = Math.round(w * ratio);
     sky.height = Math.round(h * ratio);
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
-    flakes = still ? [] : Array.from({ length: Math.min(200, Math.round(45 + (w * h) / 11000)) }, () => flake(Math.random() * h));
+    flakes = still ? [] : Array.from({ length: Math.min(200, Math.round((45 + (w * h) / 11000) * (party ? 0.6 : 1))) }, () => flake(Math.random() * h));
   };
   resize();
 
-  // One round flake, drawn once and stamped everywhere.
-  const stamp = document.createElement("canvas");
-  stamp.width = stamp.height = 24;
-  const ink = stamp.getContext("2d")!;
-  ink.fillStyle = "#fff";
-  ink.arc(12, 12, 11, 0, 6.3);
-  ink.fill();
+  // Everything that falls is drawn once and then stamped.
+  const stamp = (paint: (c: CanvasRenderingContext2D) => void) => {
+    const k = document.createElement("canvas");
+    k.width = k.height = 24;
+    const ink = k.getContext("2d")!;
+    ink.translate(12, 12);
+    paint(ink);
+    return k;
+  };
+  const stamps = party
+    ? confetti.flatMap((colour) => [0.2, 0.9, 1.7, 2.5].map((turn) => stamp((k) => { k.rotate(turn); k.fillStyle = colour; k.fillRect(-10, -5.5, 20, 11); })))
+    : [stamp((k) => { k.fillStyle = "#fff"; k.arc(0, 0, 11, 0, 6.3); k.fill(); })];
+  const glows = colours.map((colour) => stamp((k) => {
+    const g = k.createRadialGradient(0, 0, 0, 0, 0, 12);
+    g.addColorStop(0, "#fff");
+    g.addColorStop(0.3, colour);
+    g.addColorStop(0.5, `${colour}66`);
+    g.addColorStop(1, `${colour}00`);
+    k.fillStyle = g;
+    k.fillRect(-12, -12, 24, 24);
+  })).concat(dark.map((colour) => stamp((k) => { k.fillStyle = colour; k.arc(0, 0, 5, 0, 6.3); k.fill(); })));
   const drawn: number[] = [];
-  const dot = (x: number, y: number, r: number) => {
-    c.drawImage(stamp, x - r, y - r, r * 2, r * 2);
+  /** Confetti also tumbles, which shows as getting flatter and rounder again. */
+  const dot = (x: number, y: number, r: number, kind: number, t: number) => {
+    const flat = party ? 0.25 + 0.75 * Math.abs(Math.sin(t * 3 + kind)) : 1;
+    c.drawImage(stamps[kind % stamps.length]!, x - r, y - r * flat, r * 2, r * 2 * flat);
     drawn.push(x - r - 2, y - r - 2, r * 2 + 4);
   };
 
@@ -66,7 +88,7 @@ export function startSnow() {
   const ro = new ResizeObserver((all) => all.forEach((e) => ledges.get(e.target)?.measure()));
   const add = (el: Element, text: boolean) => {
     if (ledges.has(el)) return;
-    ledges.set(el, makeLedge(el, text));
+    ledges.set(el, makeLedge(el, text, party));
     io.observe(el);
     ro.observe(el);
   };
@@ -74,7 +96,11 @@ export function startSnow() {
   document.querySelectorAll("[data-snow]").forEach((el) => add(el, false));
   const words = (el: Element) => el.querySelectorAll(".line > span").forEach((s) => add(s, true));
   // A heading takes snow once its words have risen into place.
-  const risen = new MutationObserver((all) => all.forEach((m) => timers.push(window.setTimeout(words, 1700, m.target))));
+  const risen = new MutationObserver((all) => {
+    for (const m of all) timers.push(window.setTimeout(words, 1700, m.target));
+    // At New Year a section is also greeted with a rocket.
+    if (!off) fireworks?.launch(w * (0.62 + Math.random() * 0.3), innerHeight * (0.16 + Math.random() * 0.14), innerHeight - MELT);
+  });
   document.querySelectorAll("[data-lines]").forEach((el) => {
     if (still || el.hasAttribute("data-in")) timers.push(window.setTimeout(words, still ? 0 : 1700, el));
     else risen.observe(el, { attributeFilter: ["data-in"] });
@@ -96,7 +122,7 @@ export function startSnow() {
     if (still) return;
     for (const g of gone) {
       if (powder.length > 320 || Math.random() > 0.25 + g.depth * 0.03) continue;
-      powder.push({ x: g.x, y: g.y + Math.random() * g.depth, vx: vx * (0.3 + Math.random() * 0.5) + (Math.random() - 0.5) * 60, vy: Math.min(0, vy * 0.4) - Math.random() * 70, r: 1 + Math.random() * 2.4, life: 1.3 });
+      powder.push({ x: g.x, y: g.y + Math.random() * g.depth, vx: vx * (0.3 + Math.random() * 0.5) + (Math.random() - 0.5) * 60, vy: Math.min(0, vy * 0.4) - Math.random() * 70, r: (party ? 2.4 : 1) + Math.random() * 2.4, life: 1.3, kind: Math.floor(Math.random() * 1000) });
     }
   };
 
@@ -167,6 +193,63 @@ export function startSnow() {
     const p = Math.max(0, Math.min(0.9999, x / w)) * (line.length - 1), i = Math.floor(p);
     return line[i]! + (line[i + 1]! - line[i]!) * (p - i);
   };
+  const wet = (x: number, y: number) => y > Math.min(waterAt(x), innerHeight - MELT) || melts.some((r) => y + scrollY > r.top - 20 && y + scrollY < r.bottom);
+  const covered = (x: number, y: number) => solids.some((r) => x > r.left && x < r.right && y + scrollY > r.top && y + scrollY < r.bottom) || behind(x, y);
+
+  const fireworks = party && !still ? makeFireworks({
+    size: () => ({ w, touch }),
+    glow(x, y, r, colour, alpha) {
+      c.globalAlpha = alpha;
+      r *= 2.6;
+      c.drawImage(glows[colour]!, x - r, y - r, r * 2, r * 2);
+      drawn.push(x - r - 2, y - r - 2, r * 2 + 4);
+    },
+    hidden: covered,
+    wet,
+    // Small ripples only: the name has to stay readable while it rains sparks.
+    splash(x, y) {
+      if (scrollY < innerHeight && Math.abs(y - waterAt(x)) < 40) pool.splash?.(x / w, touch ? 0.15 : 0.4);
+    },
+  }) : undefined;
+  /** Rockets start at the waterline, or at the menu when the water fills the screen. */
+  const from = (x: number) => {
+    const top = Math.min(waterAt(x), innerHeight - MELT);
+    return top < innerHeight * 0.35 ? innerHeight - MELT : top;
+  };
+  // In the hero they rise on both sides of the portrait, and the first one writes the year.
+  let next = 1.4, shown = 0;
+  const show = (dt: number) => {
+    next -= dt;
+    if (next > 0 || off || scrollY > innerHeight * 0.55) return;
+    next = 1.5 + Math.random() * 2.4;
+    const year = shown++ % 9 === 0 && w > 900;
+    const x = w * (year ? 0.82 : Math.random() < 0.5 ? 0.05 + Math.random() * 0.22 : 0.73 + Math.random() * 0.22);
+    fireworks!.launch(x, innerHeight * (year ? 0.2 : 0.1 + Math.random() * 0.24), from(x), year ? String(newYear()) : undefined);
+  };
+  /** Midnight. */
+  const finale = () => {
+    if (!fireworks || off) return;
+    // On a phone the portrait fills the hero, and the countdown says the year there.
+    const hero = scrollY < innerHeight * 0.55, mid = w * (hero ? 0.82 : 0.5);
+    // Over the lime end of the page it goes below the text.
+    const high = innerHeight * (wet(mid, innerHeight * 0.26) ? 0.78 : 0.26);
+    if (!hero || w > 900) fireworks.launch(mid, high, from(mid), String(newYear()));
+    for (let i = 0; i < 18; i++) timers.push(window.setTimeout(() => {
+      const x = w * (0.06 + Math.random() * 0.88);
+      fireworks.launch(x, innerHeight * (0.1 + Math.random() * 0.36), from(x));
+    }, 500 + i * 260));
+    for (const x of [0, w]) for (let i = 0; i < (touch ? 60 : 110); i++)
+      powder.push({ x, y: innerHeight * 0.8, vx: (x ? -1 : 1) * (120 + Math.random() * w * 0.75), vy: -420 - Math.random() * 520, r: 3 + Math.random() * 3, life: 2.2 + Math.random() * 1.2, kind: Math.floor(Math.random() * 1000) });
+  };
+  const click = (e: MouseEvent) => {
+    if (off || !(e.target instanceof Element) || e.target.closest("a, button, input, label, summary, [data-dry], [data-snow]")) return;
+    fireworks?.launch(e.clientX, e.clientY, innerHeight - MELT);
+  };
+  if (party) {
+    addEventListener("festive:finale", finale);
+    addEventListener("click", click);
+  }
+
   const settle = (t: number, dt: number) => {
     for (const l of ledges.values()) if (l.visible) l.draw(still ? 90 : t, dt, l.el.parentElement === name ? waterAt : undefined);
   };
@@ -174,7 +257,7 @@ export function startSnow() {
   const stop = still
     ? () => clearInterval(timer)
     : onTick((t, dt) => {
-        off = document.documentElement.dataset.snow === "off";
+        off = document.documentElement.dataset.falling === "off";
         readLine(t);
         paint += dt;
         if (paint > 0.16) {
@@ -199,7 +282,6 @@ export function startSnow() {
         drawn.length = 0;
         // Fainter once there is text to read.
         const strength = Math.max(0.6, 1 - (Math.max(0, scrollY - h) / h) * 0.8);
-        const wet = (x: number, y: number) => y > Math.min(waterAt(x), innerHeight - MELT) || melts.some((r) => y + scrollY > r.top - 20 && y + scrollY < r.bottom);
         if (!off) flakes.forEach((f, i) => {
           f.y += f.fall * dt - by * (0.45 + f.r * 0.14);
           if (by > 0 && f.y < -24) f.y += h;
@@ -212,9 +294,9 @@ export function startSnow() {
             if (f.y > top) flakes[i] = flake(-8 - Math.random() * h * 0.5);
             return;
           }
-          if (solids.some((r) => x > r.left && x < r.right && f.y + scrollY > r.top && f.y + scrollY < r.bottom) || behind(x, f.y)) return;
+          if (covered(x, f.y)) return;
           c.globalAlpha = (0.4 + f.r * 0.13) * strength;
-          dot(x, f.y, f.r);
+          dot(x, f.y, f.r, f.kind, t);
         });
 
         powder = powder.filter((p) => (p.life -= dt) > 0);
@@ -224,7 +306,11 @@ export function startSnow() {
           p.x += p.vx * dt;
           p.y += p.vy * dt - by;
           c.globalAlpha = Math.min(1, p.life * 1.6);
-          dot(p.x, p.y, p.r);
+          dot(p.x, p.y, p.r, p.kind, t);
+        }
+        if (fireworks) {
+          show(dt);
+          fireworks.step(dt, by);
         }
 
         // Slow device: fewer flakes.
@@ -243,6 +329,8 @@ export function startSnow() {
     removeEventListener("pointermove", move);
     removeEventListener("pointerdown", move);
     removeEventListener("resize", resize);
+    removeEventListener("festive:finale", finale);
+    removeEventListener("click", click);
     ledges.forEach((l) => l.remove());
     ledges.clear();
     sky.remove();

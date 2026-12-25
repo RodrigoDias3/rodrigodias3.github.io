@@ -44,8 +44,17 @@
 :global([data-season="christmas"]) .lane::after { background-image: radial-gradient(circle at 30px 50%, #e8a800 4.5px, transparent 5px), radial-gradient(circle at 70px 50%, #1f6fb2 4.5px, transparent 5px); animation-delay: -1.6s; }
 @keyframes twinkle { 50% { opacity: .3; } }
 :global([data-twinkle]:not([data-near])) .lane::before, :global([data-twinkle]:not([data-near])) .lane::after,
-:global([data-snow="off"]) .lane::before, :global([data-snow="off"]) .lane::after { animation: none; }
+:global([data-falling="off"]) .lane::before, :global([data-falling="off"]) .lane::after { animation: none; }
 @media (prefers-reduced-motion: reduce) { :global([data-season="christmas"]) .lane::before, :global([data-season="christmas"]) .lane::after { animation: none; } }
 @media (max-width: 900px) {
   :global([data-season="christmas"]) .mini { background: radial-gradient(circle at 5px 50%, #d3202e 2.6px, transparent 3px), radial-gradient(circle at 20px 50%, #e8a800 2.6px, transparent 3px), radial-gradient(circle at 35px 50%, #0e8a58 2.6px, transparent 3px), radial-gradient(circle at 50px 50%, #1f6fb2 2.6px, transparent 3px); background-size: 60px 10px; }
 }
+
+/* At New Year they are fuses, each with a spark running to the end. */
+:global([data-season="newyear"]) .lane::after { content: ""; position: absolute; inset: auto 0 -6px; height: 20px; background: radial-gradient(circle, #fff 0 2px, #ffb300 3px 4.5px, #ff7a0055 6px, transparent 10px) 0 50% / 20px 20px no-repeat; animation: fuse 4.5s linear infinite; }
+:global([data-season="newyear"]) .lane:nth-child(2)::after { animation-delay: -1.7s; }
+:global([data-season="newyear"]) .lane:nth-child(3)::after { animation-delay: -3.1s; }
+:global([data-season="newyear"]) .lane:nth-child(4)::after { animation-delay: -2.4s; }
+@keyframes fuse { from { background-position: 0 50%; } 90%, to { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { :global([data-season="newyear"]) .lane::after { animation: none; } }
+@media (max-width: 900px) { :global([data-season="newyear"]) .mini { background-image: radial-gradient(circle at 5px 50%, #d99400 2.2px, transparent 2.6px); } }

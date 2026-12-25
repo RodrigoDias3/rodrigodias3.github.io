@@ -1,4 +1,4 @@
-import s from "./christmas.module.css";
+import s from "./season.module.css";
 
 const leaves = Array.from({ length: 54 }, (_, i) => ({ turn: (i * 360) / 54, out: [0, 9, -8][i % 3]!, lean: [28, -20, 62][i % 3]!, fill: ["#0d5a40", "#0a4a35", "#17805a"][i % 3] }));
 

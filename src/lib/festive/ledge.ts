@@ -1,8 +1,9 @@
 /**
- * One place where snow settles: the top edge of a picture, or of the letters in a word.
+ * One place where snow, or confetti at New Year, settles: the top edge of a picture, or of the letters in a word.
  * It keeps its own small canvas next to the element, so it moves with the page.
  */
 const STEP = 2;
+export const confetti = ["#d2ff3a", "#f2cd2e", "#ff5a4f", "#5cc8ff", "#edf1e6", "#0e8a58"];
 /** Seconds for a bare ledge to become about two thirds full. */
 const FILL = 45;
 /** Seconds for snow to come back where somebody brushed it off. */
@@ -22,7 +23,7 @@ export type Ledge = {
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-export function makeLedge(el: Element, text: boolean): Ledge {
+export function makeLedge(el: Element, text: boolean, party: boolean): Ledge {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   const c = canvas.getContext("2d")!;
@@ -33,6 +34,18 @@ export function makeLedge(el: Element, text: boolean): Ledge {
   let w = 0, h = 0, pad = 0, n = 0, ratio = 1;
   /** For each column: height of the edge, how deep snow can get there, and how much is left after brushing. */
   let edge = new Float32Array(0), most = new Float32Array(0), left = new Float32Array(0), depth = new Float32Array(0);
+
+  /** Each piece of confetti: its column, how high in the pile it lies, and how it fell. */
+  let pieces: { i: number; level: number; turn: number; size: number; colour: string; on: boolean }[] = [];
+  const scatter = () => {
+    // The same pile every time it is measured.
+    let seed = phase;
+    const any = () => (seed = (seed * 16807 + 0.137) % 1);
+    pieces = [];
+    for (let i = 1; i < n; i += 2)
+      for (let up = 0; up < most[i]!; up += 2.6)
+        pieces.push({ i, level: up / most[i]!, turn: any() * 3.1, size: (text ? Math.min(2.6, pad * 0.16) : 3.6) + any() * (text ? 1.8 : 2.4), colour: confetti[Math.floor(any() * confetti.length)]!, on: false });
+  };
 
   const measure = () => {
     const r = el.getBoundingClientRect();
@@ -68,6 +81,7 @@ export function makeLedge(el: Element, text: boolean): Ledge {
       const lumps = 0.74 + 0.16 * Math.sin(x * 0.021) + 0.1 * Math.sin(x * 0.057 + 2);
       most[i] = max * lumps * Math.sqrt(1 - (1 - near / reach) ** 2) * clamp(1.25 - slope, 0, 1);
     }
+    if (party) scatter();
   };
   const broken = (i: number, k: number) => k < 0 || k >= n || Number.isNaN(edge[k]!) || Math.abs(edge[k]! - edge[k > i ? k - 1 : k + 1]!) > 5;
 
@@ -83,6 +97,7 @@ export function makeLedge(el: Element, text: boolean): Ledge {
       depth[i] = depth[i]! + (goal - depth[i]!) * Math.min(1, dt * 6);
     }
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (party) return pile();
     c.clearRect(0, 0, w, h);
     const y = (i: number) => pad + edge[i]! - depth[i]!;
     for (let i = 0; i < n; i++) {
@@ -110,6 +125,23 @@ export function makeLedge(el: Element, text: boolean): Ledge {
       c.lineWidth = 1.2;
       c.stroke();
       if (i > from) i--;
+    }
+  };
+
+  /** New pieces go on top of the picture as it is. It only starts over when some are gone. */
+  const pile = () => {
+    const lies = (p: (typeof pieces)[number]) => depth[p.i]! > 0.5 && depth[p.i]! >= p.level * most[p.i]!;
+    if (pieces.some((p) => p.on && !lies(p))) {
+      c.clearRect(0, 0, w, h);
+      for (const p of pieces) p.on = false;
+    }
+    for (const p of pieces) {
+      if (p.on || !lies(p)) continue;
+      p.on = true;
+      const cos = Math.cos(p.turn) * ratio, sin = Math.sin(p.turn) * ratio;
+      c.setTransform(cos, sin, -sin, cos, ratio * p.i * STEP, ratio * (pad + edge[p.i]! - 1 - p.level * most[p.i]!));
+      c.fillStyle = p.colour;
+      c.fillRect(-p.size / 2, -p.size / 3.4, p.size, p.size / 1.7);
     }
   };
 

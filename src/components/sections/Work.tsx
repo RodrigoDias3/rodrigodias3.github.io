@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Demo } from "@/components/demos/Demo";
 import { Bauble } from "@/components/season/Bauble";
+import { Raisins } from "@/components/season/Raisins";
 import { Lines } from "@/components/ui/Lines";
 import { Phones } from "@/components/ui/Phones";
 import { featured, type Project } from "@/content/projects";
@@ -27,6 +28,7 @@ export function Work() {
     <section id="work" className={s.work} aria-labelledby="work-title">
       <WaveEdge color="var(--deep)" />
       <Bauble id="work" />
+      <Raisins id="work" />
       <div className="wrap"><Lines text="Six problems I took apart." id="work-title" className={s.heading} /></div>
       {featured.map((p) => (
         <article key={p.slug} className={`${s.project} ${s[p.slug]}`} data-foam={p.slug === "smart-home" || p.slug === "skills-profile" ? "" : undefined} aria-labelledby={`${p.slug}-title`}>
