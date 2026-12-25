@@ -4,6 +4,8 @@ import type { Season } from "@/content/seasons";
 import { colours, dark, makeFireworks } from "./fireworks";
 import { newYear } from "./found";
 import { confetti, makeLedge, type Ledge } from "./ledge";
+import { makeButterflies } from "./butterflies";
+import { drawPlant, kinds, petals, type Plant } from "./garden";
 import { makeStreamers } from "./streamers";
 
 type Flake = { x: number; y: number; r: number; fall: number; sway: number; kind: number };
@@ -13,13 +15,16 @@ const MELT = 26;
 
 /**
  * What falls on the whole site: snow at Christmas, confetti and
- * fireworks at New Year, confetti and paper streamers at Carnival.
+ * fireworks at New Year, confetti and paper streamers at Carnival, and petals at Easter,
+ * when flowers grow where the others settle.
  * It falls behind the cut-out photographs, stops on pictures (never in front of them),
  * ends in the water, and settles on everything marked data-snow, on big headings and on
  * the name. Brush it with the pointer and it falls off.
  */
 export function startSky(season: Season) {
-  const paper = season === "christmas" ? undefined : season;
+  const spring = season === "easter";
+  const paper = season === "newyear" || season === "carnival" ? season : undefined;
+  const light = paper !== undefined || spring;
   const still = prefersStill();
   const sky = document.createElement("canvas");
   sky.setAttribute("aria-hidden", "true");
@@ -32,7 +37,7 @@ export function startSky(season: Season) {
   let off = document.documentElement.dataset.falling === "off";
   const flake = (y: number): Flake => {
     const near = Math.random() ** 2;
-    const size = paper ? 2.8 + near * 2.4 : 1.2 + near * 2.8;
+    const size = light ? 2.8 + near * 2.4 : 1.2 + near * 2.8;
     return { x: Math.random() * w, y, r: size, fall: 32 + near * 52, sway: Math.random() * 6.3, kind: Math.floor(Math.random() * 1000) };
   };
   const resize = () => {
@@ -44,7 +49,7 @@ export function startSky(season: Season) {
     sky.width = Math.round(w * ratio);
     sky.height = Math.round(h * ratio);
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
-    flakes = still ? [] : Array.from({ length: Math.min(200, Math.round((45 + (w * h) / 11000) * (paper ? 0.6 : 1))) }, () => flake(Math.random() * h));
+    flakes = still ? [] : Array.from({ length: Math.min(200, Math.round((45 + (w * h) / 11000) * (spring ? 0.4 : paper ? 0.6 : 1))) }, () => flake(Math.random() * h));
   };
   resize();
 
@@ -59,6 +64,7 @@ export function startSky(season: Season) {
   };
   const round = (colour: string) => stamp((k) => { k.fillStyle = colour; k.arc(0, 0, 11, 0, 6.3); k.fill(); });
   const stamps = season === "christmas" ? [round("#fff")]
+    : spring ? petals.flatMap((colour) => [0.4, 1.5, 2.6].map((turn) => stamp((k) => { k.rotate(turn); k.fillStyle = colour; k.moveTo(0, 11); k.quadraticCurveTo(-11, 0, -5, -9); k.quadraticCurveTo(-1, -11, 0, -6); k.quadraticCurveTo(1, -11, 5, -9); k.quadraticCurveTo(11, 0, 0, 11); k.fill(); })))
     : season === "carnival" ? confetti.carnival.map(round)
     : confetti.newyear.flatMap((colour) => [0.2, 0.9, 1.7, 2.5].map((turn) => stamp((k) => { k.rotate(turn); k.fillStyle = colour; k.fillRect(-10, -5.5, 20, 11); })));
   const glows = colours.map((colour) => stamp((k) => {
@@ -73,7 +79,7 @@ export function startSky(season: Season) {
   const drawn: number[] = [];
   /** Confetti also tumbles, which shows as getting flatter and rounder again. */
   const dot = (x: number, y: number, r: number, kind: number, t: number) => {
-    const flat = paper ? 0.25 + 0.75 * Math.abs(Math.sin(t * 3 + kind)) : 1;
+    const flat = light ? 0.25 + 0.75 * Math.abs(Math.sin(t * 3 + kind)) : 1;
     c.drawImage(stamps[kind % stamps.length]!, x - r, y - r * flat, r * 2, r * 2 * flat);
     drawn.push(x - r - 2, y - r - 2, r * 2 + 4, r * 2 + 4);
   };
@@ -91,7 +97,7 @@ export function startSky(season: Season) {
   const ro = new ResizeObserver((all) => all.forEach((e) => ledges.get(e.target)?.measure()));
   const add = (el: Element, text: boolean) => {
     if (ledges.has(el)) return;
-    ledges.set(el, makeLedge(el, text, paper));
+    ledges.set(el, makeLedge(el, text, spring ? "flowers" : paper));
     io.observe(el);
     ro.observe(el);
   };
@@ -101,9 +107,10 @@ export function startSky(season: Season) {
   // A heading takes snow once its words have risen into place.
   const risen = new MutationObserver((all) => {
     for (const m of all) timers.push(window.setTimeout(words, 1700, m.target));
-    // A section is also greeted with a rocket at New Year, and a streamer at Carnival.
+    // A section is also greeted with a rocket at New Year, a streamer at Carnival and a gust of petals at Easter.
     if (off) return;
     streamers?.launch(w + 10, innerHeight * 0.3, -w * (0.35 + Math.random() * 0.3) - 260, -260);
+    if (spring) gust(w, innerHeight * 0.35, -1, 16);
     fireworks?.launch(w * (0.62 + Math.random() * 0.3), innerHeight * (0.16 + Math.random() * 0.14), innerHeight - MELT);
   });
   document.querySelectorAll("[data-lines]").forEach((el) => {
@@ -127,7 +134,7 @@ export function startSky(season: Season) {
     if (still) return;
     for (const g of gone) {
       if (powder.length > 320 || Math.random() > 0.25 + g.depth * 0.03) continue;
-      powder.push({ x: g.x, y: g.y + Math.random() * g.depth, vx: vx * (0.3 + Math.random() * 0.5) + (Math.random() - 0.5) * 60, vy: Math.min(0, vy * 0.4) - Math.random() * 70, r: (paper ? 2.4 : 1) + Math.random() * 2.4, life: 1.3, kind: Math.floor(Math.random() * 1000) });
+      powder.push({ x: g.x, y: g.y + Math.random() * g.depth, vx: vx * (0.3 + Math.random() * 0.5) + (Math.random() - 0.5) * 60, vy: Math.min(0, vy * 0.4) - Math.random() * 70, r: (light ? 2.4 : 1) + Math.random() * 2.4, life: spring ? 2.6 : 1.3, kind: Math.floor(Math.random() * 1000) });
     }
   };
 
@@ -137,7 +144,8 @@ export function startSky(season: Season) {
     const fast = dt < 0.2 && e.type === "pointermove";
     const vx = fast ? Math.max(-420, Math.min(420, (e.clientX - px) / dt)) : 0, vy = fast ? Math.max(-300, Math.min(300, (e.clientY - py) / dt)) : 0;
     px = e.clientX; py = e.clientY; pt = e.timeStamp;
-    for (const l of ledges.values()) if (l.visible) burst(l.brush(e.clientX, e.clientY, e.pointerType === "mouse" ? 22 : 34), vx, vy);
+    for (const l of ledges.values()) if (l.visible) burst(l.brush(e.clientX, e.clientY, e.pointerType === "mouse" ? 22 : 34, vx), vx, vy);
+    butterflies?.scare(e.clientX, e.clientY);
     if (fast) streamers?.push(e.clientX, e.clientY, vx, vy);
   };
   addEventListener("pointermove", move, { passive: true });
@@ -227,6 +235,41 @@ export function startSky(season: Season) {
   /** Throws a streamer in from one side of the screen. */
   const toss = (left: boolean, y: number) => streamers?.launch(left ? -10 : w + 10, y, (left ? 1 : -1) * (260 + w * (0.25 + Math.random() * 0.75)), -120 - Math.random() * 380);
 
+  /** Petals blown in from the side. */
+  const gust = (x: number, y: number, way: number, n: number) => {
+    for (let i = 0; i < n; i++) powder.push({ x, y: y + (Math.random() - 0.5) * innerHeight * 0.4, vx: way * (200 + Math.random() * w * 0.7), vy: -120 - Math.random() * 160, r: 3 + Math.random() * 3, life: 2.5 + Math.random() * 2, kind: Math.floor(Math.random() * 1000) });
+  };
+  const butterflies = spring && !still ? makeButterflies({
+    c, count: touch ? 2 : 3, hidden: covered,
+    drew: (x, y, wide, high) => drawn.push(x, y, wide, high),
+    perch() {
+      const near = pictures.filter((p) => p.top > scrollY + 60 && p.top < scrollY + innerHeight * 0.75);
+      const p = near[Math.floor(Math.random() * near.length)];
+      return p && { x: p.left + (p.right - p.left) * (0.1 + Math.random() * 0.8), y: p.top - 14 };
+    },
+  }) : undefined;
+  /** Flowers planted by a click, in page coordinates. They wither after a while. */
+  let planted: (Plant & { age: number })[] = [];
+  const plant = (x: number, y: number) => {
+    for (let i = 0; i < 3; i++) planted.push({
+      x: x + (i - 1) * 13, y: y + scrollY, tall: (i === 1 ? 62 : 38) + Math.random() * 18, kind: Math.floor(Math.random() * kinds), green: i, curve: (i - 1) * 0.25 + (Math.random() - 0.5) * 0.2, size: 26 + Math.random() * 10, age: i * -0.15,
+    });
+    if (planted.length > 45) planted = planted.slice(-45);
+  };
+  const tend = (t: number, dt: number) => {
+    planted = planted.filter((p) => (p.age += dt) < 40);
+    c.lineCap = "round";
+    for (const p of planted) {
+      const y = p.y - scrollY, fade = Math.min(1, 40 - p.age), up = (v: number) => 1 - (1 - Math.max(0, Math.min(1, v))) ** 3;
+      if (y < -20 || y - p.tall > innerHeight + 30) continue;
+      c.globalAlpha = fade;
+      drawPlant(c, { ...p, y }, up(p.age / 0.9), up((p.age - 0.5) / 0.8), Math.sin(t * 1.3 + p.x) * 0.06);
+      drawn.push(p.x - 60, y - p.tall - 30, 120, p.tall + 40);
+    }
+  };
+  /** Petals that landed on the water and drift on it. */
+  let adrift: { x: number; r: number; kind: number; life: number; way: number }[] = [];
+
   /** Rockets start at the waterline, or at the menu when the water fills the screen. */
   const from = (x: number) => {
     const top = Math.min(waterAt(x), innerHeight - MELT);
@@ -249,6 +292,7 @@ export function startSky(season: Season) {
     if (off) return;
     for (const x of [0, w]) for (let i = 0; i < (touch ? 60 : 110); i++)
       powder.push({ x, y: innerHeight * 0.8, vx: (x ? -1 : 1) * (120 + Math.random() * w * 0.75), vy: -420 - Math.random() * 520, r: 3 + Math.random() * 3, life: 2.2 + Math.random() * 1.2, kind: Math.floor(Math.random() * 1000) });
+    butterflies?.swarm(touch ? 6 : 12);
     if (streamers) for (let i = 0; i < 12; i++) timers.push(window.setTimeout(() => toss(i % 2 === 0, innerHeight * (0.25 + Math.random() * 0.4)), i * 420));
     if (!fireworks) return;
     // On a phone the portrait fills the hero, and the countdown says the year there.
@@ -264,14 +308,16 @@ export function startSky(season: Season) {
   const click = (e: MouseEvent) => {
     if (off || !(e.target instanceof Element) || e.target.closest("a, button, input, label, summary, [data-dry], [data-snow]")) return;
     fireworks?.launch(e.clientX, e.clientY, innerHeight - MELT);
+    if (spring) plant(e.clientX, e.clientY);
     if (streamers) for (const way of [-1, 0.15, 1]) streamers.launch(e.clientX, e.clientY, way * (320 + Math.random() * 260), -420 - Math.random() * 260);
   };
-  if (paper) {
+  if (light) {
     addEventListener("festive:finale", finale);
     addEventListener("click", click);
   }
 
   const settle = (t: number, dt: number) => {
+    if (still) for (const l of ledges.values()) if (l.visible) l.garden?.full();
     for (const l of ledges.values()) if (l.visible) l.draw(still ? 90 : t, dt, l.el.parentElement === name ? waterAt : undefined);
   };
 
@@ -287,9 +333,11 @@ export function startSky(season: Season) {
           paint = 0;
         }
 
+        if (spring) for (const l of ledges.values()) if (l.visible) l.garden?.step(dt);
+
         // Now and then a piece slides off by itself.
         slide -= dt;
-        if (slide < 0 && !off) {
+        if (slide < 0 && !off && !spring) {
           slide = 5 + Math.random() * 6;
           const one = [...ledges.values()].filter((l) => l.visible && l.solid);
           const l = one[Math.floor(Math.random() * one.length)], r = l?.el.getBoundingClientRect();
@@ -311,6 +359,7 @@ export function startSky(season: Season) {
           if (f.y > 0 && wet(x, f.y)) {
             const top = waterAt(x);
             if (Math.abs(f.y - top) < 5 && scrollY < h) pool.splash?.(x / w, f.r * 0.1);
+            if (spring && Math.abs(f.y - top) < 5 && adrift.length < 24) adrift.push({ x, r: f.r, kind: f.kind, life: 7, way: Math.sin(f.sway) * 9 });
             // Coloured bands are crossed unseen, so that snow goes on below them.
             if (f.y > top) flakes[i] = flake(-8 - Math.random() * h * 0.5);
             return;
@@ -322,7 +371,7 @@ export function startSky(season: Season) {
 
         powder = powder.filter((p) => (p.life -= dt) > 0);
         for (const p of powder) {
-          p.vy += 520 * dt;
+          p.vy += (spring ? 130 : 520) * dt;
           p.vx *= Math.exp(-1.6 * dt);
           p.x += p.vx * dt;
           p.y += p.vy * dt - by;
@@ -332,6 +381,18 @@ export function startSky(season: Season) {
         if (fireworks || streamers) show(dt);
         fireworks?.step(dt, by);
         streamers?.step(t, off ? 0 : dt);
+        if (spring) {
+          tend(t, dt);
+          adrift = adrift.filter((p) => (p.life -= dt) > 0);
+          for (const p of adrift) {
+            const y = waterAt(p.x += p.way * dt);
+            if (y > innerHeight) continue;
+            c.globalAlpha = Math.min(1, p.life);
+            c.drawImage(stamps[p.kind % stamps.length]!, p.x - p.r, y - p.r * 0.7, p.r * 2, p.r * 1.2);
+            drawn.push(p.x - p.r - 1, y - p.r - 1, p.r * 2 + 2, p.r * 2 + 2);
+          }
+          if (!off) butterflies?.step(t, dt);
+        }
 
         // Slow device: fewer flakes.
         slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 0.5);

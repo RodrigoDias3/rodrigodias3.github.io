@@ -1,7 +1,7 @@
 import type { Season } from "@/content/seasons";
 import s from "./season.module.css";
 
-type LitSeason = Exclude<Season, "carnival">;
+type LitSeason = Extract<Season, "christmas" | "newyear">;
 const SWAG = 240, BULBS = 6, COUNT = 14;
 const palettes: Record<LitSeason, readonly string[]> = {
   christmas: ["#ff5a4f", "#f2cd2e", "#d2ff3a", "#5cc8ff"],

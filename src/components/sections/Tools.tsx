@@ -1,11 +1,13 @@
 "use client";
 import { useState } from "react";
 import { Bauble } from "@/components/season/Bauble";
+import { Egg } from "@/components/season/Egg";
 import { Mask } from "@/components/season/Mask";
 import { Raisins } from "@/components/season/Raisins";
 import { Bunting } from "@/components/season/Bunting";
 import { Lights } from "@/components/season/Lights";
 import { Lines } from "@/components/ui/Lines";
+import { Vine } from "@/components/season/Vine";
 import { WaveEdge } from "@/components/ui/WaveEdge";
 import { interests, places, tools } from "@/content/tools";
 import s from "./tools.module.css";
@@ -19,9 +21,11 @@ export function Tools() {
       <Lights season="christmas" />
       <Lights season="newyear" />
       <Bunting />
+      <Vine />
       <Bauble id="tools" />
       <Raisins id="tools" />
       <Mask id="tools" />
+      <Egg id="tools" />
       <div className="wrap">
         <Lines text="Every tool here has a place I used it." id="tools-title" className={s.heading} />
         <div className={s.places} role="group" aria-label="Show the tools used at">

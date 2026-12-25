@@ -9,6 +9,8 @@ const levels = new Map<string, Level>();
 export const pool = {
   /** Where the ball rests in the hero, 0 to 1 across the viewport. */
   heroBallX: 0.5,
+  /** Where the ball is now, in pixels. Set by the navigation. */
+  ballX: 0,
   /** 1 at the top of the page, 0 once the hero has drained. */
   hero: 0,
   /** Top of the hero on the screen, in pixels. It stays in place for a while, then scrolls away. */

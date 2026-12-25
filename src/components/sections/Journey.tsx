@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, type CSSProperties } from "react";
 import { Bauble } from "@/components/season/Bauble";
+import { Egg } from "@/components/season/Egg";
 import { Mask } from "@/components/season/Mask";
 import { Raisins } from "@/components/season/Raisins";
 import { Lines } from "@/components/ui/Lines";
@@ -44,6 +45,7 @@ export function Journey() {
       <Bauble id="journey" />
       <Raisins id="journey" />
       <Mask id="journey" />
+      <Egg id="journey" />
       <div className="wrap">
         <Lines text="Four lanes, often at the same time." id="journey-title" className={s.heading} />
 

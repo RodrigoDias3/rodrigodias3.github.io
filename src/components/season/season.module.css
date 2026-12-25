@@ -17,7 +17,7 @@
 .lights { position: absolute; left: 0; top: 0; overflow: hidden; pointer-events: none; }
 .bulb { animation: glow 4s ease-in-out infinite; }
 /* Nothing glows while it is off the screen. */
-[data-twinkle]:not([data-near]) :is(.bulb, .flags, .jingle), .tambourine:not([data-near]), [data-twinkle]:not([data-near]) .spots, .tree[data-twinkle]:not([data-near]) .lamps circle { animation: none; }
+[data-twinkle]:not([data-near]) :is(.bulb, .flags, .jingle), .tambourine:not([data-near]), .daisy:not([data-near]), [data-twinkle]:not([data-near]) .spots, .tree[data-twinkle]:not([data-near]) .lamps circle { animation: none; }
 .wreath { position: absolute; inset: -4%; width: 108%; height: 108%; }
 
 .countdown { position: absolute; z-index: 2; left: var(--edge); top: clamp(1rem, 4svh, 2.6rem); color: var(--foam); font-weight: 600; line-height: 1.1; pointer-events: none; }
@@ -51,7 +51,30 @@
 .stand button[aria-pressed="true"] { animation: hang 1.2s ease-out; }
 .stand button[aria-pressed="true"]::after { content: ""; display: block; width: 45%; height: 5px; margin: .45rem auto 0; background: var(--deep); }
 .note button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; }
-body:has(.parade) .toast { bottom: calc(var(--strip) + 9.5rem); }
+body:has(.parade) /* Easter */
+.ear { transform-box: fill-box; transform-origin: 40% 100%; animation: twitch 6s ease-in-out infinite; }
+@keyframes twitch { 0%, 82%, 100% { transform: none; } 85%, 91% { transform: rotate(15deg); } 88% { transform: rotate(-4deg); } }
+.branch { position: absolute; z-index: 3; right: 0; top: clamp(1.4rem, 2.4vw, 2.4rem); width: clamp(8.5rem, 18vw, 19rem); overflow: visible; pointer-events: none; }
+.bauble[data-only="easter"] { top: clamp(2.4rem, 4.2vw, 4.6rem); --cord: clamp(1.1rem, 5vw, 5rem); }
+.ducklings { position: fixed; z-index: 19; left: 0; top: 0; pointer-events: none; }
+.ducklings svg { position: absolute; left: 0; top: 0; overflow: visible; will-change: transform; transform: translateY(-5rem); }
+.easel { width: max-content; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: center; justify-items: center; }
+:global([data-season="easter"]) .easel.easel { display: grid; }
+.easel canvas { height: min(22vw, 22rem); aspect-ratio: 300 / 384; touch-action: none; cursor: crosshair; }
+.easel ul { flex-direction: column; flex-wrap: nowrap; gap: .1rem; }
+.easel li { width: auto; }
+.easel li button { display: grid; place-items: center; width: clamp(2rem, 3vw, 2.75rem); aspect-ratio: 1; }
+.easel li button::before { content: ""; width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--paint); }
+.easel li button[aria-pressed="true"] { animation: none; }
+.easel li button[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--lime), 0 0 0 6px var(--deep); }
+.easel li button[aria-pressed="true"]::after { display: none; }
+.easel li button:disabled::before { background: none; border: 2px dashed var(--deep); opacity: .55; }
+.easel p { grid-column: 1 / -1; white-space: nowrap; display: flex; justify-content: center; gap: 1.2rem; }
+.easel p button { width: auto; min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.easel p button:hover { transform: none; }
+.daisy { position: absolute; inset: -6%; width: 112%; height: 112%; animation: turn 26s linear infinite; }
+
+.toast { bottom: calc(var(--strip) + 9.5rem); }
 @media (prefers-reduced-motion: reduce) { .moving { display: none; } }
 .flags { animation: flutter 2.6s ease-in-out infinite; }
 @keyframes flutter { 50% { transform: skewX(4deg); } }
@@ -78,8 +101,12 @@ body:has(.parade) .toast { bottom: calc(var(--strip) + 9.5rem); }
   .countdown span { display: inline; font-size: 1rem; }
   .countdown strong { font-size: 1.15rem; }
   .saying strong { display: inline; max-width: none; }
+  .easel canvas { height: 19rem; }
+  .easel li button { width: 2.75rem; }
+  .branch { top: .5rem; }
+  .bauble[data-only="easter"] { top: 1.1rem; --cord: .9rem; }
   .stand { position: static; width: min(100%, 21rem); margin: 0 auto 2.5rem; }
   .tree { position: static; height: 21rem; margin: 0 auto 2.5rem; }
 }
-:global([data-falling="off"]) :is(.bulb, .flags, .jingle, .tambourine), :global([data-falling="off"]) .spots, :global([data-falling="off"]) .lamps circle { animation: none; }
-@media (prefers-reduced-motion: reduce) { .worn, .stand button, .flags, .tambourine, .jingle, .spots, .clock, .bulb, .lamps circle, .hung, .star, .toast { animation: none !important; } }
+:global([data-falling="off"]) :is(.bulb, .flags, .jingle, .tambourine, .daisy, .ear), :global([data-falling="off"]) .spots, :global([data-falling="off"]) .lamps circle { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ear, .daisy, .worn, .stand button, .flags, .tambourine, .jingle, .spots, .clock, .bulb, .lamps circle, .hung, .star, .toast { animation: none !important; } }

@@ -60,7 +60,17 @@ export const masks: Record<Place, string> = { about: "careto", work: "columbina"
 export const { collect: wearMask, useFound: useMasks } = hunt("masks", places);
 export const parade = () => dispatchEvent(new Event("festive:parade"));
 
-/** Everything goes off at once: at midnight, when the clock is full, and with the parade. */
+/** Easter: five eggs. Each hatches a duckling, and gives a colour to paint with. */
+export const eggs: Record<Place, { name: string; colour: string }> = {
+  about: { name: "pink", colour: "#ff5f9e" },
+  work: { name: "yellow", colour: "#ffc21a" },
+  journey: { name: "blue", colour: "#2f8bff" },
+  tools: { name: "green", colour: "#1fb866" },
+  beyond: { name: "violet", colour: "#8d63ff" },
+};
+export const { collect: hatchEgg, useFound: useEggs } = hunt("eggs", places);
+
+/** Everything goes off at once: at midnight, when the clock is full, with the parade, and when all eggs have hatched. */
 export const finale = () => dispatchEvent(new Event("festive:finale"));
 /** The year being welcomed: next year in December, this year in January. */
 export const newYear = () => new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);

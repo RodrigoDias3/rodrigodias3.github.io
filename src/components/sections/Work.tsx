@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Demo } from "@/components/demos/Demo";
 import { Bauble } from "@/components/season/Bauble";
+import { Egg } from "@/components/season/Egg";
 import { Mask } from "@/components/season/Mask";
 import { Raisins } from "@/components/season/Raisins";
 import { Lines } from "@/components/ui/Lines";
@@ -31,6 +32,7 @@ export function Work() {
       <Bauble id="work" />
       <Raisins id="work" />
       <Mask id="work" />
+      <Egg id="work" />
       <div className="wrap"><Lines text="Six problems I took apart." id="work-title" className={s.heading} /></div>
       {featured.map((p) => (
         <article key={p.slug} className={`${s.project} ${s[p.slug]}`} data-foam={p.slug === "smart-home" || p.slug === "skills-profile" ? "" : undefined} aria-labelledby={`${p.slug}-title`}>

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { BunnyEars } from "@/components/season/BunnyEars";
 import { Costume } from "@/components/season/Costume";
 import { PartyHat } from "@/components/season/PartyHat";
 import { SantaHat } from "@/components/season/SantaHat";
@@ -102,6 +103,7 @@ export function Nav() {
         }
         turn += vx * dt * 6 * 2.4 + Math.sin(t * 1.4) * 0.12;
       }
+      pool.ballX = x;
       ball.style.transform = `translate(${(x - R).toFixed(1)}px,${(y - R).toFixed(1)}px) rotate(${turn.toFixed(1)}deg)`;
       // The ball rolls under the hat, which only leans back a little.
       hat.style.transform = `translate(${(x - R).toFixed(1)}px,${(y - R).toFixed(1)}px) rotate(${(-8 - Math.max(-14, Math.min(14, vx * 0.12))).toFixed(1)}deg)`;
@@ -170,6 +172,7 @@ export function Nav() {
         <span data-only="christmas"><SantaHat /></span>
         <span data-only="newyear"><PartyHat /></span>
         <span data-only="carnival"><Costume /></span>
+        <span data-only="easter"><BunnyEars /></span>
       </span>
     </nav>
   );

@@ -5,6 +5,7 @@ import type { Season } from "@/content/seasons";
 const words: Record<Season, readonly [stop: string, start: string]> = {
   christmas: ["Stop the snow", "Let it snow"],
   carnival: ["Stop the streamers", "Throw the streamers"],
+  easter: ["Stop the petals", "Let the petals fall"],
   newyear: ["Stop the fireworks", "Start the fireworks"],
 };
 

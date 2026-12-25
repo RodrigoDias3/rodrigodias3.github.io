@@ -1,4 +1,5 @@
 import { Bauble } from "@/components/season/Bauble";
+import { Egg } from "@/components/season/Egg";
 import { Mask } from "@/components/season/Mask";
 import { Raisins } from "@/components/season/Raisins";
 import { Lines } from "@/components/ui/Lines";
@@ -18,6 +19,7 @@ export function Beyond() {
       <Bauble id="beyond" />
       <Raisins id="beyond" />
       <Mask id="beyond" />
+      <Egg id="beyond" />
       <div className={`wrap ${s.top}`}>
         <div className={s.story}>
           <Lines text={beyond.heading} id="beyond-title" className={s.heading} />

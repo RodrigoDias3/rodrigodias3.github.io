@@ -1,7 +1,7 @@
 import { hero, photos, site } from "@/content/site";
 import { largest, srcSet } from "@/lib/asset";
 import { Countdown } from "@/components/season/Countdown";
-import { Saying } from "@/components/season/Saying";
+import { Saying, Wish } from "@/components/season/Saying";
 import { HeroWater } from "./HeroWater";
 import s from "./hero.module.css";
 
@@ -35,6 +35,7 @@ export function Hero() {
         <HeroWater />
         <Countdown />
         <Saying />
+        <Wish />
         <div className={s.words} data-hero-words="">
           <p className={s.role}>{hero.role}</p>
           <div className={s.now}>
