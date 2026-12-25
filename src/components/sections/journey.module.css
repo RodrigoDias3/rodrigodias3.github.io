@@ -58,3 +58,11 @@
 @keyframes fuse { from { background-position: 0 50%; } 90%, to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { :global([data-season="newyear"]) .lane::after { animation: none; } }
 @media (max-width: 900px) { :global([data-season="newyear"]) .mini { background-image: radial-gradient(circle at 5px 50%, #d99400 2.2px, transparent 2.6px); } }
+
+/* At Carnival they are twisted paper streamers. */
+:global([data-season="carnival"]) .lane { background: var(--twist) 0 calc(100% + 2px) / 36px 12px repeat-x; }
+:global([data-season="carnival"]) .lane:nth-child(1) { --twist: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M-2 10Q9 10 18 6t20-4' stroke='%23a81f35' stroke-width='3.5' fill='none'/%3E%3Cpath d='M-2 2Q9 2 18 6t20 4' stroke='%23ff4b5c' stroke-width='3.5' fill='none'/%3E%3C/svg%3E"); }
+:global([data-season="carnival"]) .lane:nth-child(2) { --twist: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M-2 10Q9 10 18 6t20-4' stroke='%238a5a00' stroke-width='3.5' fill='none'/%3E%3Cpath d='M-2 2Q9 2 18 6t20 4' stroke='%23e09a00' stroke-width='3.5' fill='none'/%3E%3C/svg%3E"); }
+:global([data-season="carnival"]) .lane:nth-child(3) { --twist: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M-2 10Q9 10 18 6t20-4' stroke='%231450a8' stroke-width='3.5' fill='none'/%3E%3Cpath d='M-2 2Q9 2 18 6t20 4' stroke='%232f8bff' stroke-width='3.5' fill='none'/%3E%3C/svg%3E"); }
+:global([data-season="carnival"]) .lane:nth-child(4) { --twist: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M-2 10Q9 10 18 6t20-4' stroke='%230b6b3b' stroke-width='3.5' fill='none'/%3E%3Cpath d='M-2 2Q9 2 18 6t20 4' stroke='%231fb866' stroke-width='3.5' fill='none'/%3E%3C/svg%3E"); }
+@media (max-width: 900px) { :global([data-season="carnival"]) .mini { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M-2 10Q9 10 18 6t20-4' stroke='%23a81f35' stroke-width='3.5' fill='none'/%3E%3Cpath d='M-2 2Q9 2 18 6t20 4' stroke='%23ff4b5c' stroke-width='3.5' fill='none'/%3E%3C/svg%3E") 0 50% / 30px 10px repeat-x; } }

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { Costume } from "@/components/season/Costume";
 import { PartyHat } from "@/components/season/PartyHat";
 import { SantaHat } from "@/components/season/SantaHat";
 import { nav } from "@/content/site";
@@ -168,6 +169,7 @@ export function Nav() {
       <span className={s.hat} data-hat="" aria-hidden="true">
         <span data-only="christmas"><SantaHat /></span>
         <span data-only="newyear"><PartyHat /></span>
+        <span data-only="carnival"><Costume /></span>
       </span>
     </nav>
   );

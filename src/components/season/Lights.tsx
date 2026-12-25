@@ -1,14 +1,15 @@
 import type { Season } from "@/content/seasons";
 import s from "./season.module.css";
 
+type LitSeason = Exclude<Season, "carnival">;
 const SWAG = 240, BULBS = 6, COUNT = 14;
-const palettes: Record<Season, readonly string[]> = {
+const palettes: Record<LitSeason, readonly string[]> = {
   christmas: ["#ff5a4f", "#f2cd2e", "#d2ff3a", "#5cc8ff"],
   newyear: ["#f2cd2e", "#fff6d6", "#ffb84d"],
 };
 
 /** A string of lights along the top of a dark section. Wider screens simply show more of it. */
-export function Lights({ season }: { season: Season }) {
+export function Lights({ season }: { season: LitSeason }) {
   const colours = palettes[season];
   const cord = `M0 6${`q${SWAG / 2} 74 ${SWAG} 0`.repeat(COUNT)}`;
   return (

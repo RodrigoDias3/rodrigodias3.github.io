@@ -2,14 +2,15 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { seasons } from "@/content/seasons";
-import { baubles, raisins, useBaubles, useBunches } from "@/lib/festive/found";
+import { baubles, raisins, useBaubles, useBunches, useMasks } from "@/lib/festive/found";
 import { isSeason } from "@/lib/season";
+import { Parade } from "./Parade";
 import s from "./season.module.css";
 
 /** Starts what the current season adds to every page. Out of season the rest is not even downloaded. */
 export function Season() {
   const path = usePathname();
-  const hung = useBaubles().length, eaten = raisins(useBunches());
+  const hung = useBaubles().length, eaten = raisins(useBunches()), masked = useMasks().length;
 
   useEffect(() => {
     const now = seasons.find(({ id }) => isSeason(id));
@@ -28,6 +29,8 @@ export function Season() {
     <>
       <Note count={hung} text={hung === baubles.length ? "All five. The tree at the end is lit." : `${hung} of ${baubles.length} baubles. The tree is at the end.`} />
       <Note count={eaten} text={eaten === 12 ? "All twelve. The clock at the end is about to strike." : `${eaten} of 12 raisins. The clock is at the end.`} />
+      <Note count={masked} text={masked === baubles.length ? "That is all five masks." : `${masked} of ${baubles.length} masks. The ball looks good in it.`} />
+      <Parade />
     </>
   );
 }

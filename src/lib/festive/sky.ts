@@ -4,6 +4,7 @@ import type { Season } from "@/content/seasons";
 import { colours, dark, makeFireworks } from "./fireworks";
 import { newYear } from "./found";
 import { confetti, makeLedge, type Ledge } from "./ledge";
+import { makeStreamers } from "./streamers";
 
 type Flake = { x: number; y: number; r: number; fall: number; sway: number; kind: number };
 type Powder = { x: number; y: number; vx: number; vy: number; r: number; life: number; kind: number };
@@ -11,13 +12,14 @@ type Powder = { x: number; y: number; vx: number; vy: number; r: number; life: n
 const MELT = 26;
 
 /**
- * What falls on the whole site: snow at Christmas, confetti and fireworks at New Year.
+ * What falls on the whole site: snow at Christmas, confetti and
+ * fireworks at New Year, confetti and paper streamers at Carnival.
  * It falls behind the cut-out photographs, stops on pictures (never in front of them),
  * ends in the water, and settles on everything marked data-snow, on big headings and on
  * the name. Brush it with the pointer and it falls off.
  */
 export function startSky(season: Season) {
-  const party = season === "newyear";
+  const paper = season === "christmas" ? undefined : season;
   const still = prefersStill();
   const sky = document.createElement("canvas");
   sky.setAttribute("aria-hidden", "true");
@@ -30,7 +32,7 @@ export function startSky(season: Season) {
   let off = document.documentElement.dataset.falling === "off";
   const flake = (y: number): Flake => {
     const near = Math.random() ** 2;
-    const size = party ? 2.8 + near * 2.4 : 1.2 + near * 2.8;
+    const size = paper ? 2.8 + near * 2.4 : 1.2 + near * 2.8;
     return { x: Math.random() * w, y, r: size, fall: 32 + near * 52, sway: Math.random() * 6.3, kind: Math.floor(Math.random() * 1000) };
   };
   const resize = () => {
@@ -42,7 +44,7 @@ export function startSky(season: Season) {
     sky.width = Math.round(w * ratio);
     sky.height = Math.round(h * ratio);
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
-    flakes = still ? [] : Array.from({ length: Math.min(200, Math.round((45 + (w * h) / 11000) * (party ? 0.6 : 1))) }, () => flake(Math.random() * h));
+    flakes = still ? [] : Array.from({ length: Math.min(200, Math.round((45 + (w * h) / 11000) * (paper ? 0.6 : 1))) }, () => flake(Math.random() * h));
   };
   resize();
 
@@ -55,9 +57,10 @@ export function startSky(season: Season) {
     paint(ink);
     return k;
   };
-  const stamps = party
-    ? confetti.flatMap((colour) => [0.2, 0.9, 1.7, 2.5].map((turn) => stamp((k) => { k.rotate(turn); k.fillStyle = colour; k.fillRect(-10, -5.5, 20, 11); })))
-    : [stamp((k) => { k.fillStyle = "#fff"; k.arc(0, 0, 11, 0, 6.3); k.fill(); })];
+  const round = (colour: string) => stamp((k) => { k.fillStyle = colour; k.arc(0, 0, 11, 0, 6.3); k.fill(); });
+  const stamps = season === "christmas" ? [round("#fff")]
+    : season === "carnival" ? confetti.carnival.map(round)
+    : confetti.newyear.flatMap((colour) => [0.2, 0.9, 1.7, 2.5].map((turn) => stamp((k) => { k.rotate(turn); k.fillStyle = colour; k.fillRect(-10, -5.5, 20, 11); })));
   const glows = colours.map((colour) => stamp((k) => {
     const g = k.createRadialGradient(0, 0, 0, 0, 0, 12);
     g.addColorStop(0, "#fff");
@@ -70,9 +73,9 @@ export function startSky(season: Season) {
   const drawn: number[] = [];
   /** Confetti also tumbles, which shows as getting flatter and rounder again. */
   const dot = (x: number, y: number, r: number, kind: number, t: number) => {
-    const flat = party ? 0.25 + 0.75 * Math.abs(Math.sin(t * 3 + kind)) : 1;
+    const flat = paper ? 0.25 + 0.75 * Math.abs(Math.sin(t * 3 + kind)) : 1;
     c.drawImage(stamps[kind % stamps.length]!, x - r, y - r * flat, r * 2, r * 2 * flat);
-    drawn.push(x - r - 2, y - r - 2, r * 2 + 4);
+    drawn.push(x - r - 2, y - r - 2, r * 2 + 4, r * 2 + 4);
   };
 
   // Ledges
@@ -88,7 +91,7 @@ export function startSky(season: Season) {
   const ro = new ResizeObserver((all) => all.forEach((e) => ledges.get(e.target)?.measure()));
   const add = (el: Element, text: boolean) => {
     if (ledges.has(el)) return;
-    ledges.set(el, makeLedge(el, text, party));
+    ledges.set(el, makeLedge(el, text, paper));
     io.observe(el);
     ro.observe(el);
   };
@@ -98,8 +101,10 @@ export function startSky(season: Season) {
   // A heading takes snow once its words have risen into place.
   const risen = new MutationObserver((all) => {
     for (const m of all) timers.push(window.setTimeout(words, 1700, m.target));
-    // At New Year a section is also greeted with a rocket.
-    if (!off) fireworks?.launch(w * (0.62 + Math.random() * 0.3), innerHeight * (0.16 + Math.random() * 0.14), innerHeight - MELT);
+    // A section is also greeted with a rocket at New Year, and a streamer at Carnival.
+    if (off) return;
+    streamers?.launch(w + 10, innerHeight * 0.3, -w * (0.35 + Math.random() * 0.3) - 260, -260);
+    fireworks?.launch(w * (0.62 + Math.random() * 0.3), innerHeight * (0.16 + Math.random() * 0.14), innerHeight - MELT);
   });
   document.querySelectorAll("[data-lines]").forEach((el) => {
     if (still || el.hasAttribute("data-in")) timers.push(window.setTimeout(words, still ? 0 : 1700, el));
@@ -122,7 +127,7 @@ export function startSky(season: Season) {
     if (still) return;
     for (const g of gone) {
       if (powder.length > 320 || Math.random() > 0.25 + g.depth * 0.03) continue;
-      powder.push({ x: g.x, y: g.y + Math.random() * g.depth, vx: vx * (0.3 + Math.random() * 0.5) + (Math.random() - 0.5) * 60, vy: Math.min(0, vy * 0.4) - Math.random() * 70, r: (party ? 2.4 : 1) + Math.random() * 2.4, life: 1.3, kind: Math.floor(Math.random() * 1000) });
+      powder.push({ x: g.x, y: g.y + Math.random() * g.depth, vx: vx * (0.3 + Math.random() * 0.5) + (Math.random() - 0.5) * 60, vy: Math.min(0, vy * 0.4) - Math.random() * 70, r: (paper ? 2.4 : 1) + Math.random() * 2.4, life: 1.3, kind: Math.floor(Math.random() * 1000) });
     }
   };
 
@@ -133,6 +138,7 @@ export function startSky(season: Season) {
     const vx = fast ? Math.max(-420, Math.min(420, (e.clientX - px) / dt)) : 0, vy = fast ? Math.max(-300, Math.min(300, (e.clientY - py) / dt)) : 0;
     px = e.clientX; py = e.clientY; pt = e.timeStamp;
     for (const l of ledges.values()) if (l.visible) burst(l.brush(e.clientX, e.clientY, e.pointerType === "mouse" ? 22 : 34), vx, vy);
+    if (fast) streamers?.push(e.clientX, e.clientY, vx, vy);
   };
   addEventListener("pointermove", move, { passive: true });
   addEventListener("pointerdown", move, { passive: true });
@@ -143,7 +149,7 @@ export function startSky(season: Season) {
   // Reading positions makes the browser stop and lay the page out, so that is done a few
   // times a second, in page coordinates, and scrolling is added afterwards.
   type Box = { left: number; right: number; top: number; bottom: number };
-  let solids: Box[] = [], melts: Box[] = [], stands: { shape: Shape; hero: boolean; left: number; top: number; w: number; h: number }[] = [];
+  let solids: Box[] = [], pictures: Box[] = [], melts: Box[] = [], stands: { shape: Shape; hero: boolean; left: number; top: number; w: number; h: number }[] = [];
   /** Which parts of a cut-out are solid, at a quarter of its size. */
   type Shape = { w: number; h: number; solid: Uint8Array };
   const shapes = new Map<HTMLImageElement, Shape>();
@@ -152,7 +158,8 @@ export function startSky(season: Season) {
     return r.bottom < -h || r.top > h * 2 ? undefined : { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY };
   };
   const look = () => {
-    solids = [...[...ledges.values()].filter((l) => l.solid && l.visible).map((l) => l.el), ...dry].map(box).filter((b) => b !== undefined);
+    pictures = [...ledges.values()].filter((l) => l.solid && l.visible).map((l) => box(l.el)).filter((b) => b !== undefined);
+    solids = [...pictures, ...dry.map(box).filter((b) => b !== undefined)];
     melts = waters.map(box).filter((b) => b !== undefined);
     stands = [];
     for (const img of cutouts) {
@@ -196,13 +203,13 @@ export function startSky(season: Season) {
   const wet = (x: number, y: number) => y > Math.min(waterAt(x), innerHeight - MELT) || melts.some((r) => y + scrollY > r.top - 20 && y + scrollY < r.bottom);
   const covered = (x: number, y: number) => solids.some((r) => x > r.left && x < r.right && y + scrollY > r.top && y + scrollY < r.bottom) || behind(x, y);
 
-  const fireworks = party && !still ? makeFireworks({
+  const fireworks = season === "newyear" && !still ? makeFireworks({
     size: () => ({ w, touch }),
     glow(x, y, r, colour, alpha) {
       c.globalAlpha = alpha;
       r *= 2.6;
       c.drawImage(glows[colour]!, x - r, y - r, r * 2, r * 2);
-      drawn.push(x - r - 2, y - r - 2, r * 2 + 4);
+      drawn.push(x - r - 2, y - r - 2, r * 2 + 4, r * 2 + 4);
     },
     hidden: covered,
     wet,
@@ -211,24 +218,39 @@ export function startSky(season: Season) {
       if (scrollY < innerHeight && Math.abs(y - waterAt(x)) < 40) pool.splash?.(x / w, touch ? 0.15 : 0.4);
     },
   }) : undefined;
+  const menu = document.querySelector<HTMLElement>("nav[aria-label=Main]");
+  const streamers = season === "carnival" && !still ? makeStreamers({
+    c, touch, water: waterAt, tops: () => pictures, hidden: covered,
+    floor: () => innerHeight - (menu?.offsetHeight ?? 0) + 4,
+    drew: (x, y, wide, high) => drawn.push(x, y, wide, high),
+  }) : undefined;
+  /** Throws a streamer in from one side of the screen. */
+  const toss = (left: boolean, y: number) => streamers?.launch(left ? -10 : w + 10, y, (left ? 1 : -1) * (260 + w * (0.25 + Math.random() * 0.75)), -120 - Math.random() * 380);
+
   /** Rockets start at the waterline, or at the menu when the water fills the screen. */
   const from = (x: number) => {
     const top = Math.min(waterAt(x), innerHeight - MELT);
     return top < innerHeight * 0.35 ? innerHeight - MELT : top;
   };
-  // In the hero they rise on both sides of the portrait, and the first one writes the year.
+  // In the hero streamers come from both sides, and rockets rise on both sides of the portrait.
+  // The first rocket writes the year.
   let next = 1.4, shown = 0;
   const show = (dt: number) => {
     next -= dt;
     if (next > 0 || off || scrollY > innerHeight * 0.55) return;
     next = 1.5 + Math.random() * 2.4;
+    if (streamers) return toss(shown++ % 2 === 0, innerHeight * (0.12 + Math.random() * 0.25));
     const year = shown++ % 9 === 0 && w > 900;
     const x = w * (year ? 0.82 : Math.random() < 0.5 ? 0.05 + Math.random() * 0.22 : 0.73 + Math.random() * 0.22);
     fireworks!.launch(x, innerHeight * (year ? 0.2 : 0.1 + Math.random() * 0.24), from(x), year ? String(newYear()) : undefined);
   };
-  /** Midnight. */
+  /** Midnight, or the parade. */
   const finale = () => {
-    if (!fireworks || off) return;
+    if (off) return;
+    for (const x of [0, w]) for (let i = 0; i < (touch ? 60 : 110); i++)
+      powder.push({ x, y: innerHeight * 0.8, vx: (x ? -1 : 1) * (120 + Math.random() * w * 0.75), vy: -420 - Math.random() * 520, r: 3 + Math.random() * 3, life: 2.2 + Math.random() * 1.2, kind: Math.floor(Math.random() * 1000) });
+    if (streamers) for (let i = 0; i < 12; i++) timers.push(window.setTimeout(() => toss(i % 2 === 0, innerHeight * (0.25 + Math.random() * 0.4)), i * 420));
+    if (!fireworks) return;
     // On a phone the portrait fills the hero, and the countdown says the year there.
     const hero = scrollY < innerHeight * 0.55, mid = w * (hero ? 0.82 : 0.5);
     // Over the lime end of the page it goes below the text.
@@ -238,14 +260,13 @@ export function startSky(season: Season) {
       const x = w * (0.06 + Math.random() * 0.88);
       fireworks.launch(x, innerHeight * (0.1 + Math.random() * 0.36), from(x));
     }, 500 + i * 260));
-    for (const x of [0, w]) for (let i = 0; i < (touch ? 60 : 110); i++)
-      powder.push({ x, y: innerHeight * 0.8, vx: (x ? -1 : 1) * (120 + Math.random() * w * 0.75), vy: -420 - Math.random() * 520, r: 3 + Math.random() * 3, life: 2.2 + Math.random() * 1.2, kind: Math.floor(Math.random() * 1000) });
   };
   const click = (e: MouseEvent) => {
     if (off || !(e.target instanceof Element) || e.target.closest("a, button, input, label, summary, [data-dry], [data-snow]")) return;
     fireworks?.launch(e.clientX, e.clientY, innerHeight - MELT);
+    if (streamers) for (const way of [-1, 0.15, 1]) streamers.launch(e.clientX, e.clientY, way * (320 + Math.random() * 260), -420 - Math.random() * 260);
   };
-  if (party) {
+  if (paper) {
     addEventListener("festive:finale", finale);
     addEventListener("click", click);
   }
@@ -278,7 +299,7 @@ export function startSky(season: Season) {
         const by = scrollY - last;
         last = scrollY;
         // Wipe only where something was drawn, not the whole screen.
-        for (let i = 0; i < drawn.length; i += 3) c.clearRect(drawn[i]!, drawn[i + 1]!, drawn[i + 2]!, drawn[i + 2]!);
+        for (let i = 0; i < drawn.length; i += 4) c.clearRect(drawn[i]!, drawn[i + 1]!, drawn[i + 2]!, drawn[i + 3]!);
         drawn.length = 0;
         // Fainter once there is text to read.
         const strength = Math.max(0.6, 1 - (Math.max(0, scrollY - h) / h) * 0.8);
@@ -308,10 +329,9 @@ export function startSky(season: Season) {
           c.globalAlpha = Math.min(1, p.life * 1.6);
           dot(p.x, p.y, p.r, p.kind, t);
         }
-        if (fireworks) {
-          show(dt);
-          fireworks.step(dt, by);
-        }
+        if (fireworks || streamers) show(dt);
+        fireworks?.step(dt, by);
+        streamers?.step(t, off ? 0 : dt);
 
         // Slow device: fewer flakes.
         slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 0.5);

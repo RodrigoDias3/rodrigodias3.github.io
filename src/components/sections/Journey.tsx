@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, type CSSProperties } from "react";
 import { Bauble } from "@/components/season/Bauble";
+import { Mask } from "@/components/season/Mask";
 import { Raisins } from "@/components/season/Raisins";
 import { Lines } from "@/components/ui/Lines";
 import { WaveEdge } from "@/components/ui/WaveEdge";
@@ -42,6 +43,7 @@ export function Journey() {
       <WaveEdge color="var(--foam)" />
       <Bauble id="journey" />
       <Raisins id="journey" />
+      <Mask id="journey" />
       <div className="wrap">
         <Lines text="Four lanes, often at the same time." id="journey-title" className={s.heading} />
 

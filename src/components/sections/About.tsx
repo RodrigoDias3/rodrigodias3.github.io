@@ -1,4 +1,5 @@
 import { Bauble } from "@/components/season/Bauble";
+import { Mask } from "@/components/season/Mask";
 import { Raisins } from "@/components/season/Raisins";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
@@ -13,6 +14,7 @@ export function About() {
     <section id="about" className={s.about} aria-labelledby="about-title">
       <Bauble id="about" />
       <Raisins id="about" />
+      <Mask id="about" />
       <div className="wrap"><Lines text={about.heading} id="about-title" className={s.heading} /></div>
       {about.chapters.map((c) => (
         <div key={c.title} className={`${s.chapter} ${"photo" in c ? s[c.photo] : s.plain}`}>

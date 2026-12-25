@@ -1,8 +1,7 @@
 "use client";
-import { useRef, useState } from "react";
 import { baubles, bunches, collectBunch, useBunches, type Place } from "@/lib/festive/found";
-import { prefersStill } from "@/lib/ticker";
-import { dropIntoWater, useSwing } from "./useSwing";
+import { Hanging } from "./Hanging";
+import { dropIntoWater } from "./useSwing";
 import s from "./season.module.css";
 
 export const Raisin = () => (
@@ -15,27 +14,10 @@ export const Raisin = () => (
 
 /** A bunch of raisins for midnight. Take it and they fall into the water one after another. */
 export function Raisins({ id }: { id: Place }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const found = useBunches().includes(id);
-  const [falling, setFalling] = useState(false);
   const label = baubles.find((b) => b.id === id)!.label;
-  useSwing(ref, "newyear");
-
-  const take = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (prefersStill()) return collectBunch(id);
-    setFalling(true);
-    const each = [...e.currentTarget.children].map((art, i) => dropIntoWater(art, i * 170));
-    void Promise.all(each).then(() => collectBunch(id));
-  };
-
   return (
-    <div ref={ref} className={s.bauble} data-only="newyear" data-taken={found || falling || undefined}>
-      <span className={s.thread} />
-      {!found && (
-        <button type="button" className={s.bunch} onClick={take} disabled={falling} aria-label={`Take ${bunches[id]} raisins from ${label} for the clock`}>
-          {Array.from({ length: bunches[id] }, (_, i) => <svg key={i} viewBox="0 0 20 24" width="20" height="24" aria-hidden="true"><Raisin /></svg>)}
-        </button>
-      )}
-    </div>
+    <Hanging season="newyear" className={s.bunch} label={`Take ${bunches[id]} raisins from ${label} for the clock`} found={useBunches().includes(id)} collect={() => collectBunch(id)} leave={(b) => Promise.all([...b.children].map((art, i) => dropIntoWater(art, i * 170)))}>
+      {Array.from({ length: bunches[id] }, (_, i) => <svg key={i} viewBox="0 0 20 24" width="20" height="24" aria-hidden="true"><Raisin /></svg>)}
+    </Hanging>
   );
 }

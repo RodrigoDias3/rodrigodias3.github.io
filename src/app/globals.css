@@ -72,4 +72,4 @@ html.lenis { height: auto; }
 
 /* Shown only in its season. See src/content/seasons.ts. */
 [data-only] { display: none; }
-[data-season="christmas"] [data-only="christmas"], [data-season="newyear"] [data-only="newyear"] { display: block; }
+[data-season="christmas"] [data-only="christmas"], [data-season="newyear"] [data-only="newyear"], [data-season="carnival"] [data-only="carnival"] { display: block; }

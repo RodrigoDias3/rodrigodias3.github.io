@@ -1,4 +1,5 @@
 import { Bauble } from "@/components/season/Bauble";
+import { Mask } from "@/components/season/Mask";
 import { Raisins } from "@/components/season/Raisins";
 import { Lines } from "@/components/ui/Lines";
 import { Photo } from "@/components/ui/Photo";
@@ -16,6 +17,7 @@ export function Beyond() {
       <WaveEdge color="var(--deep-2)" />
       <Bauble id="beyond" />
       <Raisins id="beyond" />
+      <Mask id="beyond" />
       <div className={`wrap ${s.top}`}>
         <div className={s.story}>
           <Lines text={beyond.heading} id="beyond-title" className={s.heading} />

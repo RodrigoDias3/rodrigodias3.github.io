@@ -1,9 +1,14 @@
 /**
- * One place where snow, or confetti at New Year, settles: the top edge of a picture, or of the letters in a word.
+ * One place where snow, or confetti, settles: the top edge of a picture, or of the letters in a word.
  * It keeps its own small canvas next to the element, so it moves with the page.
  */
 const STEP = 2;
-export const confetti = ["#d2ff3a", "#f2cd2e", "#ff5a4f", "#5cc8ff", "#edf1e6", "#0e8a58"];
+/** Paper for the seasons that have it: cut pieces at New Year, punched rounds at Carnival. */
+export const confetti = {
+  newyear: ["#d2ff3a", "#f2cd2e", "#ff5a4f", "#5cc8ff", "#edf1e6", "#0e8a58"],
+  carnival: ["#ff4b5c", "#ffc21a", "#2f8bff", "#ff5fae", "#1fb866", "#8d63ff"],
+} as const;
+export type Paper = keyof typeof confetti;
 /** Seconds for a bare ledge to become about two thirds full. */
 const FILL = 45;
 /** Seconds for snow to come back where somebody brushed it off. */
@@ -23,7 +28,7 @@ export type Ledge = {
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-export function makeLedge(el: Element, text: boolean, party: boolean): Ledge {
+export function makeLedge(el: Element, text: boolean, paper?: Paper): Ledge {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   const c = canvas.getContext("2d")!;
@@ -44,7 +49,7 @@ export function makeLedge(el: Element, text: boolean, party: boolean): Ledge {
     pieces = [];
     for (let i = 1; i < n; i += 2)
       for (let up = 0; up < most[i]!; up += 2.6)
-        pieces.push({ i, level: up / most[i]!, turn: any() * 3.1, size: (text ? Math.min(2.6, pad * 0.16) : 3.6) + any() * (text ? 1.8 : 2.4), colour: confetti[Math.floor(any() * confetti.length)]!, on: false });
+        pieces.push({ i, level: up / most[i]!, turn: any() * 3.1, size: (text ? Math.min(2.6, pad * 0.16) : 3.6) + any() * (text ? 1.8 : 2.4), colour: confetti[paper!][Math.floor(any() * confetti[paper!].length)]!, on: false });
   };
 
   const measure = () => {
@@ -81,7 +86,7 @@ export function makeLedge(el: Element, text: boolean, party: boolean): Ledge {
       const lumps = 0.74 + 0.16 * Math.sin(x * 0.021) + 0.1 * Math.sin(x * 0.057 + 2);
       most[i] = max * lumps * Math.sqrt(1 - (1 - near / reach) ** 2) * clamp(1.25 - slope, 0, 1);
     }
-    if (party) scatter();
+    if (paper) scatter();
   };
   const broken = (i: number, k: number) => k < 0 || k >= n || Number.isNaN(edge[k]!) || Math.abs(edge[k]! - edge[k > i ? k - 1 : k + 1]!) > 5;
 
@@ -97,7 +102,7 @@ export function makeLedge(el: Element, text: boolean, party: boolean): Ledge {
       depth[i] = depth[i]! + (goal - depth[i]!) * Math.min(1, dt * 6);
     }
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (party) return pile();
+    if (paper) return pile();
     c.clearRect(0, 0, w, h);
     const y = (i: number) => pad + edge[i]! - depth[i]!;
     for (let i = 0; i < n; i++) {
@@ -141,7 +146,12 @@ export function makeLedge(el: Element, text: boolean, party: boolean): Ledge {
       const cos = Math.cos(p.turn) * ratio, sin = Math.sin(p.turn) * ratio;
       c.setTransform(cos, sin, -sin, cos, ratio * p.i * STEP, ratio * (pad + edge[p.i]! - 1 - p.level * most[p.i]!));
       c.fillStyle = p.colour;
-      c.fillRect(-p.size / 2, -p.size / 3.4, p.size, p.size / 1.7);
+      if (paper === "newyear") c.fillRect(-p.size / 2, -p.size / 3.4, p.size, p.size / 1.7);
+      else {
+        c.beginPath();
+        c.ellipse(0, 0, p.size * 0.52, p.size * 0.4, 0, 0, 6.3);
+        c.fill();
+      }
     }
   };
 

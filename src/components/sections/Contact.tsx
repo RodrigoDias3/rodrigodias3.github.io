@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Lines } from "@/components/ui/Lines";
 import { Clock, ClockNote } from "@/components/season/Clock";
+import { MaskNote, MaskStand } from "@/components/season/MaskStand";
 import { StopSwitch } from "@/components/season/StopSwitch";
 import { Tree, TreeNote } from "@/components/season/Tree";
 import { WaveEdge } from "@/components/ui/WaveEdge";
@@ -30,6 +31,7 @@ export function Contact() {
             <p className={s.body}>{contact.body}</p>
             <TreeNote />
             <ClockNote />
+            <MaskNote />
           </div>
           <div>
             <a className={s.email} href={`mailto:${site.email}`}>{site.email}</a>
@@ -42,6 +44,7 @@ export function Contact() {
         </div>
         <Tree />
         <Clock />
+        <MaskStand />
         <footer className={s.footer}>
           <p>{site.name}, {site.location}</p>
           {seasons.map(({ id }) => <p key={id} data-only={id}>{greetings[id]} <StopSwitch season={id} /></p>)}
